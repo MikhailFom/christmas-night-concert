@@ -15,7 +15,7 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
 .evening-heading { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: "Cormorant Garamond", serif; font-weight: 400; padding-bottom: 10px; border-bottom: 1px solid rgba(92,195,247,0.3); }
 .evening-o { font-style: italic; font-size: 2.6rem; line-height: 0.72; color: var(--accent); text-shadow: 0 0 18px rgba(92,195,247,0.5); }
 .evening-word { font-size: 1.5rem; letter-spacing: 0.22em; }
-.evening-stack { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; padding: 14px 0 10px; }
+.evening-stack { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; padding: 12px 0 22px; }
 .ev-item.accent-item { position: relative; padding: 14px 16px 14px 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(16,48,102,0.68), rgba(5,17,42,0.78)); border: 1px solid rgba(92,195,247,0.35); backdrop-filter: blur(6px); }
 .ev-item.accent-item::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #F0FBFF, var(--accent)); box-shadow: 0 0 10px var(--accent); }
 .ev-accent-text { margin: 0 0 6px; font-family: "Cormorant Garamond", serif; font-size: 1.14rem; line-height: 1.36; color: var(--text-light); }
