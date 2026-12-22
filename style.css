@@ -49,7 +49,7 @@ html, body {
   display: grid;
   grid-template-columns: 1fr minmax(360px, 52vh) 1fr;
   gap: 28px;
-  align-items: center;
+  align-items: start;
 }
 
 .side-panel {
@@ -57,7 +57,8 @@ html, body {
   max-height: calc(100svh - 40px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 8px;
   gap: 12px;
 }
 
@@ -73,18 +74,18 @@ html, body {
 .ev-item.accent-item { background: radial-gradient(circle at 85% 20%, rgba(92, 195, 247, 0.24) 0%, rgba(11, 34, 74, 0.82) 72%); border-color: rgba(92, 195, 247, 0.45); }
 .ev-accent-text { margin: 0 0 5px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 0.96rem; line-height: 1.3; text-transform: uppercase; color: var(--text-light); }
 .ev-accent-text:last-child { margin-bottom: 0; }
-.ev-item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ev-item-head { display: flex; align-items: start; gap: 8px; margin-bottom: 4px; }
 .ev-mini-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.6; display: block; }
 .ev-mini-pill { padding: 2px 8px; border-radius: 999px; background: rgba(28, 112, 208, 0.4); border: 1px solid rgba(92, 195, 247, 0.35); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .ev-item-text { margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--text-muted); }
 
-.poster-center { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; pointer-events: none; }
+.poster-center { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: start; text-align: center; pointer-events: none; }
 .hero-title-zone { margin-top: 2vh; }
 .hero-kicker { margin: 0 0 4px; font-size: clamp(0.72rem, 1.1vw, 0.9rem); letter-spacing: 0.34em; text-transform: uppercase; text-shadow: 0 2px 14px rgba(2, 10, 26, 0.98); }
 .hero-title { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(4.6rem, 8.2vw, 7.8rem); line-height: 0.88; letter-spacing: 0.05em; background: linear-gradient(90deg, var(--grad-start) 0%, var(--grad-end) 48%, var(--grad-start) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 22px rgba(2, 10, 26, 0.95)); }
 .hero-subtitle { margin: 6px 0 0; font-size: clamp(0.78rem, 1.3vw, 1.05rem); letter-spacing: 0.32em; text-transform: uppercase; text-shadow: 0 2px 14px rgba(2, 10, 26, 0.98); }
 
-.right-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.right-top-row { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
 .entry-pill { padding: 5px 11px; border-radius: 999px; background: rgba(7, 21, 48, 0.65); border: 1px solid rgba(92, 195, 247, 0.38); color: var(--accent); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; backdrop-filter: blur(8px); }
 .age-badge { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border-glow); background: rgba(7, 21, 48, 0.65); color: var(--text-light); font-size: 0.82rem; font-weight: 600; }
 
@@ -98,25 +99,25 @@ html, body {
 .share-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .share-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-glow); background: rgba(2, 10, 26, 0.7); color: var(--text-light); font-family: inherit; font-size: 0.76rem; text-decoration: none; cursor: pointer; }
 
-.modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(2, 10, 26, 0.84); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(2, 10, 26, 0.84); backdrop-filter: blur(8px); display: flex; align-items: start; justify-content: center; padding: 16px; }
 .modal-overlay[hidden] { display: none; }
 .modal-dialog { position: relative; width: 100%; max-width: 500px; background: linear-gradient(180deg, #071736 0%, #030D22 100%); border: 1px solid var(--accent); border-radius: 24px; padding: 26px 24px; }
 .modal-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-glow); background: rgba(2, 10, 26, 0.6); color: var(--text-light); font-size: 1.35rem; cursor: pointer; }
 .modal-title { margin: 0 0 6px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; }
 .modal-desc { margin: 0 0 18px; font-size: 0.9rem; color: var(--text-muted); }
-.ticket-counter { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 16px; background: rgba(2, 10, 26, 0.65); border: 1px solid var(--border-glow); margin-bottom: 14px; }
-.counter-controls { display: flex; align-items: center; gap: 14px; }
+.ticket-counter { display: flex; align-items: start; justify-content: space-between; padding: 12px 16px; border-radius: 16px; background: rgba(2, 10, 26, 0.65); border: 1px solid var(--border-glow); margin-bottom: 14px; }
+.counter-controls { display: flex; align-items: start; gap: 14px; }
 .counter-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent); background: rgba(92, 195, 247, 0.14); color: var(--text-light); font-size: 1.25rem; cursor: pointer; }
 .counter-value { min-width: 24px; text-align: center; font-size: 1.2rem; font-weight: 600; color: var(--accent); }
 .message-preview-box { padding: 12px 14px; border-radius: 14px; background: rgba(2, 10, 26, 0.75); border: 1px dashed rgba(92, 195, 247, 0.35); margin-bottom: 16px; }
-.preview-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+.preview-header { display: flex; justify-content: space-between; align-items: start; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
 .copy-mini-btn { border: 1px solid var(--border-glow); background: transparent; color: var(--accent); border-radius: 8px; padding: 3px 9px; font-size: 0.76rem; cursor: pointer; }
 .preview-text { margin: 0; font-size: 0.88rem; }
 .organizers-list { display: flex; flex-direction: column; gap: 14px; }
 .organizer-card { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(92, 195, 247, 0.2); }
 .organizer-name { margin: 0 0 10px; font-weight: 600; font-size: 0.98rem; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.contact-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; font-weight: 500; text-decoration: none; color: var(--text-light); border: 1px solid var(--border-glow); background: rgba(2, 10, 26, 0.75); cursor: pointer; }
+.contact-btn { display: inline-flex; align-items: start; justify-content: center; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; font-weight: 500; text-decoration: none; color: var(--text-light); border: 1px solid var(--border-glow); background: rgba(2, 10, 26, 0.75); cursor: pointer; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); z-index: 200; max-width: 90vw; padding: 12px 20px; border-radius: 14px; background: #0B2552; border: 1px solid var(--accent); color: var(--text-light); font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 

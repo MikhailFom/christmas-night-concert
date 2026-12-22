@@ -73,7 +73,6 @@
     const stack = document.getElementById("eveningStack");
     if (!stack) return;
     stack.innerHTML = "";
-    // Сначала ставим акцентную карточку, затем 3 карточки программы
     const ordered = [
       ...cards.filter(c => c.тип === "акцент"),
       ...cards.filter(c => c.тип !== "акцент")
@@ -99,28 +98,12 @@
         badge.className = "ev-mini-pill";
         badge.textContent = c.плашка || "";
         head.append(ico, badge);
-
         const p = document.createElement("p");
         p.className = "ev-item-text";
         p.textContent = c.текст || "";
         card.append(head, p);
       }
       stack.appendChild(card);
-    });
-      } else {
-        card.className = "ev-card";
-        const iconWrap = document.createElement("div");
-        iconWrap.className = "ev-icon-wrap";
-        iconWrap.innerHTML = ICONS[c.иконка] || ICONS.star;
-        const p = document.createElement("p");
-        p.className = "ev-text";
-        p.textContent = c.текст || "";
-        const pill = document.createElement("span");
-        pill.className = "ev-pill";
-        pill.textContent = c.плашка || "";
-        card.append(iconWrap, p, pill);
-      }
-      (idx < half ? wingLeft : wingRight).appendChild(card);
     });
   }
 
@@ -254,7 +237,7 @@
     const canvas = document.getElementById("starsCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let stars = [], meteors = [], nextMeteorAt = performance.now() + 2000;
+    let stars = [], meteors = [], nextMeteorAt = performance.now() + 1800;
 
     function resize() {
       canvas.width = window.innerWidth;
