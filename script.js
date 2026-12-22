@@ -189,7 +189,20 @@
       b.className = "share-btn";
       b.textContent = "Поделиться афишей";
       const shareText = pageUrl ? `${invite}\n\n${pageUrl}` : invite;
-      b.addEventListener("click", () => navigator.share({ text: shareText }).catch(() => {}));
+      b.classList.add("share-single-btn");
+      b.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Пригласить друзей`;
+      b.addEventListener("click", async () => {
+        if (navigator.share) {
+          navigator.share({ text: shareText }).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(shareText);
+          const prev = b.innerHTML;
+          b.textContent = "Приглашение скопировано!";
+          setTimeout(() => { b.innerHTML = prev; }, 2000);
+        } catch (e) {}
+      });
       wrap.appendChild(b);
       return;
     }
@@ -340,4 +353,84 @@
 
   initCountdown();
   initStars();
+})();
+
+if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.slice(8), 10) || 0; document.documentElement.style.scrollbarWidth = "none"; window.addEventListener("load", () => { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 60); }); }
+
+(function initAddressCopy() {
+  const addrEl = document.querySelector(".meta-address");
+  if (!addrEl) return;
+  addrEl.title = "Нажмите, чтобы скопировать адрес";
+  if (addrEl.tagName === "A") {
+    addrEl.removeAttribute("href");
+    addrEl.removeAttribute("target");
+    addrEl.removeAttribute("rel");
+  }
+  const parentLink = addrEl.closest("a");
+  if (parentLink && !parentLink.classList.contains("map-hint-link")) {
+    parentLink.addEventListener("click", (ev) => ev.preventDefault());
+  }
+  const toast = document.createElement("span");
+  toast.className = "copy-toast";
+  toast.textContent = "Адрес скопирован";
+  addrEl.insertAdjacentElement("afterend", toast);
+
+  let timer = null;
+  addrEl.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const text = addrEl.textContent.trim();
+    if (!text) return;
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {}
+    }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+    }
+    if (ok) {
+      toast.classList.add("is-visible");
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove("is-visible"), 1900);
+    }
+  });
+})();
+
+(function initInteractiveStar() {
+  const scene = document.querySelector(".fixed-scene");
+  if (!scene) return;
+  const beam = document.createElement("div");
+  beam.className = "star-beam";
+  const cityReveal = document.createElement("div");
+  cityReveal.className = "city-reveal";
+  const manger = document.createElement("div");
+  manger.className = "manger-glow";
+  scene.appendChild(cityReveal);
+  scene.appendChild(beam);
+  scene.appendChild(manger);
+  const hotspot = document.createElement("button");
+  hotspot.type = "button";
+  hotspot.className = "star-hotspot";
+  hotspot.setAttribute("aria-label", "Зажечь Вифлеемскую звезду");
+  document.body.appendChild(hotspot);
+
+  let burstTimer = null;
+  hotspot.addEventListener("click", () => {
+    scene.classList.toggle("star-lit");
+    scene.classList.remove("star-burst");
+    void scene.offsetWidth;
+    scene.classList.add("star-burst");
+    clearTimeout(burstTimer);
+    burstTimer = setTimeout(() => scene.classList.remove("star-burst"), 1400);
+  });
 })();
