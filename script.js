@@ -70,22 +70,43 @@
       if (el) el.href = mapUrl.toString();
     });
 
-    const wingLeft = document.getElementById("wingLeft");
-    const wingRight = document.getElementById("wingRight");
-    if (!wingLeft || !wingRight) return;
-    wingLeft.innerHTML = "";
-    wingRight.innerHTML = "";
-    const half = Math.ceil(cards.length / 2);
-    cards.forEach((c, idx) => {
+    const stack = document.getElementById("eveningStack");
+    if (!stack) return;
+    stack.innerHTML = "";
+    // Сначала ставим акцентную карточку, затем 3 карточки программы
+    const ordered = [
+      ...cards.filter(c => c.тип === "акцент"),
+      ...cards.filter(c => c.тип !== "акцент")
+    ];
+    ordered.forEach((c) => {
       const card = document.createElement("article");
       if (c.тип === "акцент") {
-        card.className = "ev-card accent-card";
+        card.className = "ev-item accent-item";
         (c.абзацы || []).forEach(txt => {
           const p = document.createElement("p");
-          p.className = "ev-text";
+          p.className = "ev-accent-text";
           p.textContent = txt;
           card.appendChild(p);
         });
+      } else {
+        card.className = "ev-item";
+        const head = document.createElement("div");
+        head.className = "ev-item-head";
+        const ico = document.createElement("span");
+        ico.className = "ev-mini-icon";
+        ico.innerHTML = ICONS[c.иконка] || ICONS.star;
+        const badge = document.createElement("span");
+        badge.className = "ev-mini-pill";
+        badge.textContent = c.плашка || "";
+        head.append(ico, badge);
+
+        const p = document.createElement("p");
+        p.className = "ev-item-text";
+        p.textContent = c.текст || "";
+        card.append(head, p);
+      }
+      stack.appendChild(card);
+    });
       } else {
         card.className = "ev-card";
         const iconWrap = document.createElement("div");

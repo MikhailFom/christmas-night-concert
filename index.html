@@ -15,55 +15,56 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=0.0.3">
+  <link rel="stylesheet" href="style.css?v=0.0.4">
 </head>
 <body>
   <div class="fixed-scene" aria-hidden="true"></div>
   <canvas id="starsCanvas" aria-hidden="true"></canvas>
 
-  <header class="panorama-stage">
-    <div class="panorama-top">
+  <main class="screen-layout">
+    <!-- ЛЕВАЯ ПАНЕЛЬ: О ВЕЧЕРЕ -->
+    <aside class="side-panel panel-left" aria-labelledby="eveningHeading">
       <h2 class="evening-heading" id="eveningHeading">
         <span class="evening-o">О</span><span class="evening-word">ВЕЧЕРЕ</span>
       </h2>
-      <span class="age-badge" id="ageBadge">12+</span>
-    </div>
+      <div class="evening-stack" id="eveningStack"></div>
+    </aside>
 
-    <div class="panorama-grid">
-      <aside class="wing-col wing-left" id="wingLeft" aria-label="О вечере — часть 1"></aside>
+    <!-- ЦЕНТР: ЧИСТАЯ АФИША (ЗВЕЗДА + НОЧЬ + ГОРОД) -->
+    <section class="poster-center" aria-label="Афиша концерта">
+      <div class="hero-title-zone">
+        <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
+        <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
+        <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
+      </div>
+    </section>
 
-      <div class="hero-center">
-        <div class="hero-title-zone">
-          <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
-          <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
-          <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
-        </div>
-
-        <div class="hero-bottom">
-          <p class="hero-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
-          <a class="hero-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
-            <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
-          </a>
-          <div class="hero-cta-wrap">
-            <button type="button" class="btn-primary" id="openBookingBtn">Забронировать пригласительный</button>
-            <span class="entry-note" id="entryNote">Вход по пригласительным</span>
-          </div>
-        </div>
+    <!-- ПРАВАЯ ПАНЕЛЬ: ДАТА, АДРЕС, ПРИГЛАСИТЕЛЬНЫЕ И РЕПОСТ -->
+    <aside class="side-panel panel-right" aria-label="Пригласительные и место">
+      <div class="right-top-row">
+        <span class="entry-pill" id="entryNote">ВХОД ПО ПРИГЛАСИТЕЛЬНЫМ</span>
+        <span class="age-badge" id="ageBadge">12+</span>
       </div>
 
-      <aside class="wing-col wing-right" id="wingRight" aria-label="О вечере — часть 2"></aside>
-    </div>
-  </header>
+      <div class="event-meta-card">
+        <p class="meta-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
+        <a class="meta-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
+          <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
+        </a>
+        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на Яндекс Картах →</a>
+      </div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="share-row">
-        <span class="share-label">Пригласить друзей:</span>
+      <div class="booking-box">
+        <p class="booking-hint">Забронируйте пригласительные билеты у организатора — выберите количество и удобный способ связи:</p>
+        <button type="button" class="btn-primary full-btn" id="openBookingBtn">Забронировать пригласительный</button>
+      </div>
+
+      <div class="share-box">
+        <p class="share-label">Пригласить друзей и близких:</p>
         <div class="share-buttons" id="shareButtons"></div>
       </div>
-      <p class="footer-sub">10 января, 17:00 • г. Томск, пер. Добролюбова, 41 • 12+</p>
-    </div>
-  </footer>
+    </aside>
+  </main>
 
   <div class="modal-overlay" id="bookingModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true">
@@ -94,7 +95,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="НАСТРОЙКИ.js?v=0.0.3"></script>
-  <script src="script.js?v=0.0.3"></script>
+  <script src="НАСТРОЙКИ.js?v=0.0.4"></script>
+  <script src="script.js?v=0.0.4"></script>
 </body>
 </html>
