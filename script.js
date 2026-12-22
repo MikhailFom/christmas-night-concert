@@ -70,10 +70,13 @@
       if (el) el.href = mapUrl.toString();
     });
 
-    const grid = document.getElementById("eveningCardsGrid");
-    if (!grid) return;
-    grid.innerHTML = "";
-    cards.forEach((c) => {
+    const wingLeft = document.getElementById("wingLeft");
+    const wingRight = document.getElementById("wingRight");
+    if (!wingLeft || !wingRight) return;
+    wingLeft.innerHTML = "";
+    wingRight.innerHTML = "";
+    const half = Math.ceil(cards.length / 2);
+    cards.forEach((c, idx) => {
       const card = document.createElement("article");
       if (c.тип === "акцент") {
         card.className = "ev-card accent-card";
@@ -96,7 +99,7 @@
         pill.textContent = c.плашка || "";
         card.append(iconWrap, p, pill);
       }
-      grid.appendChild(card);
+      (idx < half ? wingLeft : wingRight).appendChild(card);
     });
   }
 

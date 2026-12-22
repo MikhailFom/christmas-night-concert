@@ -15,67 +15,53 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=0.0.2">
+  <link rel="stylesheet" href="style.css?v=0.0.3">
 </head>
 <body>
   <div class="fixed-scene" aria-hidden="true"></div>
   <canvas id="starsCanvas" aria-hidden="true"></canvas>
 
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-top">
-        <span class="age-badge" id="ageBadge">12+</span>
-      </div>
-
-      <div class="hero-title-zone">
-        <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
-        <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
-        <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
-      </div>
-
-      <div class="hero-bottom">
-        <p class="hero-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
-        <a class="hero-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
-          <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
-        </a>
-        <div class="hero-cta-wrap">
-          <button type="button" class="btn-primary" id="openBookingBtn">Забронировать пригласительный</button>
-          <span class="entry-note" id="entryNote">Вход по пригласительным</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="main-sections">
-    <section class="section container-wide" aria-labelledby="eveningHeading">
+  <header class="panorama-stage">
+    <div class="panorama-top">
       <h2 class="evening-heading" id="eveningHeading">
         <span class="evening-o">О</span><span class="evening-word">ВЕЧЕРЕ</span>
       </h2>
-      <div class="evening-cards-grid" id="eveningCardsGrid"></div>
-    </section>
+      <span class="age-badge" id="ageBadge">12+</span>
+    </div>
 
-    <section class="section container">
-      <div class="info-card">
-        <h2 class="section-title">Пригласительные и адрес</h2>
-        <p class="info-text">
-          Вход осуществляется <strong>по пригласительным билетам</strong>. Укажите нужное количество билетов и свяжитесь с организатором.
-        </p>
-        <div class="info-actions">
-          <button type="button" class="btn-primary" id="openBookingBtnBottom">Забронировать билеты</button>
-          <a class="btn-secondary" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на карте</a>
+    <div class="panorama-grid">
+      <aside class="wing-col wing-left" id="wingLeft" aria-label="О вечере — часть 1"></aside>
+
+      <div class="hero-center">
+        <div class="hero-title-zone">
+          <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
+          <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
+          <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
         </div>
-        <div class="share-block">
-          <p class="share-label">Пригласить друзей:</p>
-          <div class="share-buttons" id="shareButtons"></div>
+
+        <div class="hero-bottom">
+          <p class="hero-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
+          <a class="hero-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
+            <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
+          </a>
+          <div class="hero-cta-wrap">
+            <button type="button" class="btn-primary" id="openBookingBtn">Забронировать пригласительный</button>
+            <span class="entry-note" id="entryNote">Вход по пригласительным</span>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+
+      <aside class="wing-col wing-right" id="wingRight" aria-label="О вечере — часть 2"></aside>
+    </div>
+  </header>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>Рождественский концерт «Ночь, изменившая мир» • 12+</p>
-      <p class="footer-sub">10 января, 17:00 • г. Томск, пер. Добролюбова, 41</p>
+    <div class="footer-inner">
+      <div class="share-row">
+        <span class="share-label">Пригласить друзей:</span>
+        <div class="share-buttons" id="shareButtons"></div>
+      </div>
+      <p class="footer-sub">10 января, 17:00 • г. Томск, пер. Добролюбова, 41 • 12+</p>
     </div>
   </footer>
 
@@ -108,7 +94,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="НАСТРОЙКИ.js?v=0.0.2"></script>
-  <script src="script.js?v=0.0.2"></script>
+  <script src="НАСТРОЙКИ.js?v=0.0.3"></script>
+  <script src="script.js?v=0.0.3"></script>
 </body>
 </html>
