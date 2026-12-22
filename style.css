@@ -54,12 +54,12 @@ html, body {
 
 .side-panel {
   height: 100%;
-  max-height: calc(100svh - 40px);
+  max-height: calc(100svh - 32px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 8px;
-  gap: 12px;
+  padding-top: 16px;
+  gap: 10px;
 }
 
 .panel-left { max-width: 390px; justify-self: start; }
