@@ -4,23 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ночь, изменившая мир — Рождественский концерт (12+)</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-    <meta property="og:type" content="website">
+  <meta name="description" content="Камерный музыкальный вечер, посвящённый празднику Рождества Христова. 10 января в 17:00, г. Томск, пер. Добролюбова, 41. Вход по пригласительным.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Ночь, изменившая мир — Рождественский концерт (12+)">
-  <meta property="og:description" content="Камерный музыкальный вечер, посвящённый празднику Рождества Христова. 10 января в 17:00, г. Томск, пер. Добролюбова, 41. Вход по пригласительным.">
+  <meta property="og:description" content="Камерный музыкальный вечер, посвящённый празднику Рождества Христова. 10 января в 17:00, г. Томск, пер. Добролюбова, 41.">
   <meta property="og:image" content="https://mikhailfom.github.io/christmas-night-concert/img/og_preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=0.0.1">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=0.0.2">
 </head>
 <body>
+  <div class="fixed-scene" aria-hidden="true"></div>
   <canvas id="starsCanvas" aria-hidden="true"></canvas>
 
   <header class="hero">
-    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-top">
         <span class="age-badge" id="ageBadge">12+</span>
@@ -46,14 +47,11 @@
   </header>
 
   <main class="main-sections">
-    <section class="section container">
-      <h2 class="section-title" id="aboutHeading">О вечере</h2>
-      <div class="about-card" id="aboutBody"></div>
-    </section>
-
-    <section class="section container">
-      <h2 class="section-title">Что ждёт гостей в этот вечер</h2>
-      <div class="program-grid" id="programGrid"></div>
+    <section class="section container-wide" aria-labelledby="eveningHeading">
+      <h2 class="evening-heading" id="eveningHeading">
+        <span class="evening-o">О</span><span class="evening-word">ВЕЧЕРЕ</span>
+      </h2>
+      <div class="evening-cards-grid" id="eveningCardsGrid"></div>
     </section>
 
     <section class="section container">
@@ -110,7 +108,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="НАСТРОЙКИ.js?v=0.0.1"></script>
-  <script src="script.js?v=0.0.1"></script>
+  <script src="НАСТРОЙКИ.js?v=0.0.2"></script>
+  <script src="script.js?v=0.0.2"></script>
 </body>
 </html>
