@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ночь, изменившая мир — Рождественский концерт (12+)</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=0.1">
+</head>
+<body>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-top">
+        <span class="age-badge" id="ageBadge">12+</span>
+      </div>
+
+      <div class="hero-title-zone">
+        <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
+        <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
+        <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
+        <a class="hero-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
+          <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
+        </a>
+        <div class="hero-cta-wrap">
+          <button type="button" class="btn-primary" id="openBookingBtn">Забронировать пригласительный</button>
+          <span class="entry-note" id="entryNote">Вход по пригласительным</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-sections">
+    <section class="section container">
+      <h2 class="section-title" id="aboutHeading">О вечере</h2>
+      <div class="about-card" id="aboutBody"></div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Что ждёт на вечере</h2>
+      <div class="program-grid" id="programGrid"></div>
+    </section>
+
+    <section class="section container">
+      <div class="info-card">
+        <h2 class="section-title">Пригласительные и адрес</h2>
+        <p class="info-text">
+          Вход осуществляется <strong>по пригласительным билетам</strong>. Укажите нужное количество билетов и свяжитесь с организатором.
+        </p>
+        <div class="info-actions">
+          <button type="button" class="btn-primary" id="openBookingBtnBottom">Забронировать билеты</button>
+          <a class="btn-secondary" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
+        <div class="share-block">
+          <p class="share-label">Пригласить друзей:</p>
+          <div class="share-buttons" id="shareButtons"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Рождественский концерт «Ночь, изменившая мир» • 12+</p>
+      <p class="footer-sub">10 января, 17:00 • г. Томск, пер. Добролюбова, 41</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="bookingModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      <h3 class="modal-title">Бронирование билетов</h3>
+      <p class="modal-desc">Укажите количество билетов — сообщение сформируется автоматически.</p>
+
+      <div class="ticket-counter">
+        <span class="counter-label">Количество билетов:</span>
+        <div class="counter-controls">
+          <button type="button" class="counter-btn" id="decTicketsBtn">−</button>
+          <span class="counter-value" id="ticketCountValue">2</span>
+          <button type="button" class="counter-btn" id="incTicketsBtn">+</button>
+        </div>
+      </div>
+
+      <div class="message-preview-box">
+        <div class="preview-header">
+          <span>Текст сообщения:</span>
+          <button type="button" class="copy-mini-btn" id="copyMsgBtn">Скопировать</button>
+        </div>
+        <p class="preview-text" id="bookingMessagePreview"></p>
+      </div>
+
+      <div class="organizers-list" id="organizersList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="НАСТРОЙКИ.js?v=0.1"></script>
+  <script src="script.js?v=0.1"></script>
+</body>
+</html>
