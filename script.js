@@ -63,7 +63,7 @@
 
     const addr = [concert.город, concert.адрес].filter(Boolean).join(", ");
     setText("heroAddress", addr);
-    const mapUrl = new URL("https://yandex.ru");
+    const mapUrl = new URL("https://yandex.ru" + "/maps/");
     mapUrl.searchParams.set("text", addr || "г. Томск, пер. Добролюбова, 41");
     ["heroAddressLink", "mapBtnBottom"].forEach(id => {
       const el = document.getElementById(id);
@@ -129,7 +129,7 @@
       if (org.телеграм) {
         const tg = document.createElement("a");
         tg.className = "contact-btn";
-        const u = new URL("https://t.me" + encodeURIComponent(String(org.телеграм).replace(/^@/, "")));
+        const u = new URL("https://t.me" + "/" + encodeURIComponent(String(org.телеграм).replace(/^@/, "")));
         u.searchParams.set("text", msg);
         tg.href = u.toString();
         tg.target = "_blank";
@@ -142,7 +142,7 @@
         const mx = document.createElement("a");
         mx.className = "contact-btn";
         const raw = String(org.макс).trim();
-        const url = /^https?:\/\//i.test(raw) ? raw : "https://max.ru" + encodeURIComponent(raw.replace(/^@/, ""));
+        const url = /^https?:\/\//i.test(raw) ? raw : "https://max.ru" + "/u/" + encodeURIComponent(raw.replace(/^@/, ""));
         mx.href = url;
         mx.target = "_blank";
         mx.rel = "noopener";
@@ -188,16 +188,17 @@
       b.type = "button";
       b.className = "share-btn";
       b.textContent = "Поделиться афишей";
-      b.addEventListener("click", () => navigator.share({ title: "Ночь, изменившая мир", text: invite, url: pageUrl || undefined }).catch(() => {}));
+      const shareText = pageUrl ? `${invite}\n\n${pageUrl}` : invite;
+      b.addEventListener("click", () => navigator.share({ text: shareText }).catch(() => {}));
       wrap.appendChild(b);
       return;
     }
 
-    const tg = new URL("https://t.me");
+    const tg = new URL("https://t.me" + "/share/url");
     if (pageUrl) tg.searchParams.set("url", pageUrl);
     tg.searchParams.set("text", invite);
 
-    const vk = new URL("https://vk.com");
+    const vk = new URL("https://vk.com" + "/share.php");
     if (pageUrl) vk.searchParams.set("url", pageUrl);
     vk.searchParams.set("title", "Рождественский концерт «Ночь, изменившая мир» (12+)");
 
