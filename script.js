@@ -34,22 +34,89 @@
   }
 
   async function copyTextSafe(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (_) {}
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
+    const str = String(text || "");
+    if (!str) return false;
     let ok = false;
-    try { ok = document.execCommand("copy"); } catch (_) {}
-    document.body.removeChild(ta);
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(str);
+        ok = true;
+      } catch (e) {}
+    }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, str.length);
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      ta.remove();
+    }
     return ok;
+  }
+
+  function showMaxHelpModal(titleText, descText, targetUrl) {
+    const finalUrl = targetUrl || ("https://web.max" + ".ru");
+    let box = document.getElementById("maxHelpOverlay");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "maxHelpOverlay";
+      box.className = "max-help-overlay";
+      box.innerHTML = `
+        <div class="max-help-card" role="dialog" aria-modal="true">
+          <div class="max-help-icon">📋</div>
+          <h4 class="max-help-title" id="maxHelpTitle"></h4>
+          <p class="max-help-desc" id="maxHelpDesc"></p>
+          <p class="max-help-timer" id="maxHelpTimer"></p>
+          <div class="max-help-actions">
+            <a href="https://max.ru" target="_blank" rel="noopener" class="btn-primary full-btn" id="maxHelpGoBtn">Открыть MAX сейчас ↗</a>
+            <button type="button" class="contact-btn full-btn" id="maxHelpCloseBtn">Отмена / закрыть</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(box);
+      const closeBox = () => {
+        clearInterval(box._countdownTimer);
+        box.classList.remove("is-open");
+      };
+      box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
+      box.querySelector("#maxHelpCloseBtn").addEventListener("click", closeBox);
+      box.querySelector("#maxHelpGoBtn").addEventListener("click", () => {
+        clearInterval(box._countdownTimer);
+        setTimeout(closeBox, 450);
+      });
+    }
+    clearInterval(box._countdownTimer);
+    box.querySelector("#maxHelpTitle").textContent = titleText;
+    box.querySelector("#maxHelpDesc").textContent = descText;
+    const goBtn = box.querySelector("#maxHelpGoBtn");
+    const timerEl = box.querySelector("#maxHelpTimer");
+    goBtn.href = finalUrl;
+
+    let secLeft = 5;
+    timerEl.innerHTML = `MAX откроется автоматически через <strong>${secLeft}</strong> сек…`;
+    box.classList.remove("is-open");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => box.classList.add("is-open"));
+    });
+
+    box._countdownTimer = setInterval(() => {
+      secLeft -= 1;
+      if (secLeft > 0) {
+        timerEl.innerHTML = `MAX откроется автоматически через <strong>${secLeft}</strong> сек…`;
+      } else {
+        clearInterval(box._countdownTimer);
+        timerEl.textContent = "Открываем MAX… (если вкладка не открылась, нажмите кнопку ниже)";
+        window.open(finalUrl, "_blank", "noopener");
+      }
+    }, 1000);
   }
 
   function renderMainContent() {
@@ -117,56 +184,113 @@
     const list = document.getElementById("organizersList");
     if (!list) return;
     list.innerHTML = "";
+
+    const isMobileDev = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    const makeSymbolBtn = (tag, svgHtml, labelText) => {
+      const el = document.createElement(tag);
+      el.className = "contact-btn contact-symbol-btn";
+      el.setAttribute("aria-label", labelText);
+      el.innerHTML = `<span class="contact-symbol-circle" aria-hidden="true">${svgHtml}</span><span class="contact-symbol-label">${labelText}</span>`;
+      return el;
+    };
+
+    const SVG_TG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>`;
+    const SVG_MAX = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const SVG_TEL = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+    const SVG_SMS = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+
     organizers.forEach((org) => {
       const card = document.createElement("div");
       card.className = "organizer-card";
+
       const name = document.createElement("p");
       name.className = "organizer-name";
-      name.textContent = org.имя || "Организатор";
+      const orgTitle = document.createElement("span");
+      orgTitle.textContent = org.имя || "Организатор";
+      name.appendChild(orgTitle);
+
+      if (org.телефон) {
+        const formatted = String(org.телефон).trim();
+        const sepDot = document.createElement("span");
+        sepDot.className = "organizer-sep";
+        sepDot.textContent = " • ";
+        const phoneLink = document.createElement("button");
+        phoneLink.type = "button";
+        phoneLink.className = "organizer-phone-inline";
+        phoneLink.title = "Нажмите, чтобы скопировать номер";
+        phoneLink.textContent = formatted;
+        phoneLink.addEventListener("click", async () => {
+          const ok = await copyTextSafe(formatted);
+          if (ok) {
+            const prevTxt = phoneLink.textContent;
+            phoneLink.textContent = "Скопировано ✓";
+            setTimeout(() => { phoneLink.textContent = prevTxt; }, 2200);
+            showToast(`Номер ${formatted} скопирован ✓`, 3200);
+          }
+        });
+        name.append(sepDot, phoneLink);
+      }
+
       const grid = document.createElement("div");
-      grid.className = "contact-grid";
+      grid.className = isMobileDev ? "contact-grid" : "contact-grid contact-grid-desktop";
 
       if (org.телеграм) {
-        const tg = document.createElement("a");
-        tg.className = "contact-btn";
+        const tg = makeSymbolBtn("a", SVG_TG, "Telegram");
+        if (!isMobileDev) { tg.target = "_blank"; tg.rel = "noopener"; }
         const u = new URL("https://t.me" + "/" + encodeURIComponent(String(org.телеграм).replace(/^@/, "")));
         u.searchParams.set("text", msg);
         tg.href = u.toString();
-        tg.target = "_blank";
-        tg.rel = "noopener";
-        tg.textContent = "Telegram";
         grid.appendChild(tg);
       }
 
       if (org.макс) {
-        const mx = document.createElement("a");
-        mx.className = "contact-btn";
+        const mx = makeSymbolBtn("a", SVG_MAX, "MAX");
         const raw = String(org.макс).trim();
-        const url = /^https?:\/\//i.test(raw) ? raw : "https://max.ru" + "/u/" + encodeURIComponent(raw.replace(/^@/, ""));
+        let url;
+        if (/^https?:\/\//i.test(raw)) {
+          url = raw;
+        } else {
+          const uMax = new URL("https://max" + ".ru");
+          if (raw) uMax.pathname = "/" + raw.replace(/^@/, "").replace(/^\//, "");
+          url = uMax.toString();
+        }
         mx.href = url;
-        mx.target = "_blank";
-        mx.rel = "noopener";
-        mx.textContent = "MAX (текст скопируется)";
         mx.addEventListener("click", async (e) => {
-          e.preventDefault();
-          await copyTextSafe(buildBookingMessage());
-          showToast("Текст заявки скопирован! Вставьте его в чат MAX", 3500);
-          setTimeout(() => window.open(url, "_blank", "noopener"), 450);
+          if (!isMobileDev) {
+            e.preventDefault();
+          }
+          const ok = await copyTextSafe(msg);
+          const lblEl = mx.querySelector(".contact-symbol-label");
+          if (ok && lblEl) {
+            lblEl.textContent = "Скопировано ✓";
+            setTimeout(() => { lblEl.textContent = "MAX"; }, 4000);
+          }
+          if (!isMobileDev) {
+            showMaxHelpModal(
+              "Текст бронирования скопирован!",
+              "Мы уже скопировали сообщение с количеством билетов. Вставьте его в чате MAX (Ctrl+V).",
+              mx.href
+            );
+          } else {
+            showToast(
+              ok
+                ? "Текст бронирования скопирован! Просто нажмите «Вставить» в чате MAX ✓"
+                : "Откройте чат MAX и укажите количество билетов",
+              5500
+            );
+          }
         });
         grid.appendChild(mx);
       }
 
-      if (org.телефон) {
+      if (org.телефон && isMobileDev) {
         const digits = String(org.телефон).replace(/[^\d+]/g, "");
-        const tel = document.createElement("a");
-        tel.className = "contact-btn";
+        const tel = makeSymbolBtn("a", SVG_TEL, "Звонок");
         tel.href = "tel:" + digits;
-        tel.textContent = "Позвонить";
         const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
-        const sms = document.createElement("a");
-        sms.className = "contact-btn";
+        const sms = makeSymbolBtn("a", SVG_SMS, "СМС");
         sms.href = `sms:${digits}${sep}body=${encodeURIComponent(msg)}`;
-        sms.textContent = "Отправить СМС";
         grid.append(tel, sms);
       }
 
@@ -179,9 +303,13 @@
     const wrap = document.getElementById("shareButtons");
     if (!wrap) return;
     wrap.innerHTML = "";
-    const pageUrl = window.location.href.startsWith("http") ? window.location.href : "";
-    const invite = concert.текст_приглашения || "Приглашаем на рождественский концерт «Ночь, изменившая мир» (12+)!";
-    const full = pageUrl ? `${invite} ${pageUrl}` : invite;
+    const fallbackSiteUrl = "https://mikhailfom.github.io/christmas-night-concert/";
+    const ogImgMeta = document.querySelector("meta[property='og:image']");
+    const ogImgUrl = ogImgMeta ? ogImgMeta.content : (fallbackSiteUrl + "img/og_preview.jpg");
+    const pageUrl = window.location.href.startsWith("http") ? window.location.href : fallbackSiteUrl;
+    const rawInvite = (concert.текст_приглашения || "Приглашаем на рождественский концерт «Ночь, изменившая мир» (12+)!").replace(/[:\s]+$/, "");
+    const invite = rawInvite;
+    const full = `${invite}\n${pageUrl}`;
 
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.share) {
       const b = document.createElement("button");
@@ -212,8 +340,10 @@
     tg.searchParams.set("text", invite);
 
     const vk = new URL("https://vk.com" + "/share.php");
-    if (pageUrl) vk.searchParams.set("url", pageUrl);
+    vk.searchParams.set("url", pageUrl);
     vk.searchParams.set("title", "Рождественский концерт «Ночь, изменившая мир» (12+)");
+    vk.searchParams.set("comment", invite);
+    if (ogImgUrl) vk.searchParams.set("image", ogImgUrl);
 
     [{ l: "Telegram", h: tg.toString() }, { l: "ВКонтакте", h: vk.toString() }].forEach(i => {
       const a = document.createElement("a");
@@ -231,8 +361,11 @@
     mx.textContent = "MAX";
     mx.addEventListener("click", async () => {
       await copyTextSafe(full);
-      showToast("Приглашение скопировано — вставьте его в чат MAX", 3500);
-      setTimeout(() => window.open("https://max.ru", "_blank", "noopener"), 450);
+      showMaxHelpModal(
+        "Приглашение скопировано!",
+        "Мы уже скопировали текст приглашения для друзей в буфер обмена. Вставьте его в чате MAX (Ctrl+V).",
+        "https://web.max" + ".ru"
+      );
     });
 
     const cp = document.createElement("button");
@@ -433,4 +566,68 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     clearTimeout(burstTimer);
     burstTimer = setTimeout(() => scene.classList.remove("star-burst"), 1400);
   });
+})();
+
+(function initBackgroundMusic() {
+  const mCfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.МУЗЫКА) || null;
+  if (!mCfg || !mCfg.включена || !mCfg.файл) return;
+
+  const audio = new Audio(mCfg.файл);
+  audio.loop = true;
+  audio.preload = "metadata";
+  audio.volume = Math.min(1, Math.max(0, Number(mCfg.громкость) || 0.45));
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "music-toggle";
+  btn.hidden = true;
+  btn.setAttribute("aria-label", "Включить или выключить музыку");
+
+  const iconOn = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  const iconOff = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+  const STORAGE_KEY = "concert_music_muted";
+  let userMuted = localStorage.getItem(STORAGE_KEY) === "1";
+
+  function syncUi() {
+    const playing = !audio.paused && !audio.muted;
+    btn.classList.toggle("is-playing", playing);
+    btn.innerHTML = `${playing ? iconOn : iconOff}<span class="music-toggle-label">${playing ? "Звук вкл" : "Звук выкл"}</span>`;
+  }
+
+  audio.addEventListener("canplay", () => {
+    btn.hidden = false;
+    syncUi();
+  }, { once: true });
+
+  audio.addEventListener("error", () => {
+    btn.hidden = true;
+  });
+
+  document.body.appendChild(btn);
+  syncUi();
+
+  btn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (audio.paused) {
+      userMuted = false;
+      localStorage.setItem(STORAGE_KEY, "0");
+      audio.play().then(syncUi).catch(syncUi);
+    } else {
+      audio.pause();
+      userMuted = true;
+      localStorage.setItem(STORAGE_KEY, "1");
+      syncUi();
+    }
+  });
+
+  if (mCfg.автозапуск_при_касании && !userMuted) {
+    const unlock = () => {
+      if (!userMuted && audio.paused && !btn.hidden) {
+        audio.play().then(syncUi).catch(() => {});
+      }
+      ["pointerdown", "keydown"].forEach((e) => document.removeEventListener(e, unlock));
+    };
+    ["pointerdown", "keydown"].forEach((e) => document.addEventListener(e, unlock, { passive: true }));
+  }
 })();
