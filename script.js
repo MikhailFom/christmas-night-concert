@@ -631,3 +631,29 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     ["pointerdown", "keydown"].forEach((e) => document.addEventListener(e, unlock, { passive: true }));
   }
 })();
+
+(function initModalScrollLock() {
+  let savedY = 0;
+  let locked = false;
+
+  function syncBodyLock() {
+    const anyOpen = !!document.querySelector(".modal-overlay.is-open, .modal-overlay.open, .modal-overlay[aria-hidden='false'], .max-help-overlay.is-open");
+    if (anyOpen && !locked) {
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-open");
+      document.body.classList.add("modal-open");
+      document.body.style.top = `-${savedY}px`;
+      locked = true;
+    } else if (!anyOpen && locked) {
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      document.body.style.top = "";
+      window.scrollTo(0, savedY);
+      locked = false;
+    }
+  }
+
+  const obs = new MutationObserver(syncBodyLock);
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "aria-hidden", "style"] });
+  syncBodyLock();
+})();

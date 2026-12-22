@@ -905,3 +905,26 @@ input, textarea {
     display: none !important;
   }
 }
+
+/* === MODAL BACKGROUND SCROLL LOCK === */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+.modal-overlay,
+.max-help-overlay {
+  overscroll-behavior: contain;
+}
+.modal-card,
+.modal-content,
+.booking-modal-card {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
