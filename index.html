@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=0.0.10">
+  <link rel="stylesheet" href="style.css?v=0.0.12">
 </head>
 <body>
   <div class="fixed-scene" aria-hidden="true"></div>
@@ -41,26 +41,29 @@
 
     <!-- ПРАВАЯ ПАНЕЛЬ: ДАТА, АДРЕС, ПРИГЛАСИТЕЛЬНЫЕ И РЕПОСТ -->
     <aside class="side-panel panel-right" aria-label="Пригласительные и место">
-      <div class="right-top-row">
-        <span class="entry-pill" id="entryNote">ВХОД ПО ПРИГЛАСИТЕЛЬНЫМ</span>
-        <span class="age-badge" id="ageBadge">12+</span>
+      <div class="ticket-card">
+        <div class="ticket-stub">
+          <span class="entry-pill" id="entryNote">Вход по пригласительным</span>
+          <span class="age-badge" id="ageBadge">12+</span>
+        </div>
+        <div class="ticket-perforation" aria-hidden="true"></div>
+        <div class="ticket-body">
+          <p class="booking-hint">Выберите количество билетов и удобный способ связи с организатором:</p>
+          <button type="button" class="btn-primary full-btn" id="openBookingBtn">Забронировать пригласительный</button>
+        </div>
       </div>
 
-      <div class="event-meta-card">
+      <div class="event-meta-open">
+        <span class="meta-kicker">КОГДА И ГДЕ</span>
         <p class="meta-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
         <a class="meta-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
           <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
         </a>
-        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на Яндекс Картах →</a>
+        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на Яндекс Картах ↗</a>
       </div>
 
-      <div class="booking-box">
-        <p class="booking-hint">Забронируйте пригласительные билеты у организатора — выберите количество и удобный способ связи:</p>
-        <button type="button" class="btn-primary full-btn" id="openBookingBtn">Забронировать пригласительный</button>
-      </div>
-
-      <div class="share-box">
-        <p class="share-label">Пригласить друзей и близких:</p>
+      <div class="share-open">
+        <p class="share-label">Пригласить друзей:</p>
         <div class="share-buttons" id="shareButtons"></div>
       </div>
     </aside>
@@ -95,7 +98,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="НАСТРОЙКИ.js?v=0.0.10"></script>
-  <script src="script.js?v=0.0.10"></script>
+  <script src="НАСТРОЙКИ.js?v=0.0.12"></script>
+  <script src="script.js?v=0.0.12"></script>
 </body>
 </html>

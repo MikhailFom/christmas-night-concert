@@ -6,9 +6,9 @@
   let ticketCount = 2;
 
   const ICONS = {
-    clef: `<svg viewBox="0 0 64 64"><path d="M35 10c-5 0-9 5-9 11 0 10 14 14 14 25 0 6-5 10-10 10-4 0-7-3-7-6 0-3 2-5 5-5s5 2 5 5M33 8v46c0 4-3 6-6 6"/><circle cx="46" cy="24" r="2"/><circle cx="46" cy="34" r="2"/></svg>`,
-    notes: `<svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="4"/><line x1="26" y1="14" x2="26" y2="50"/><line x1="38" y1="14" x2="38" y2="50"/><rect x="23" y="14" width="6" height="22" fill="rgba(92,195,247,0.22)"/><rect x="35" y="14" width="6" height="22" fill="rgba(92,195,247,0.22)"/></svg>`,
-    star: `<svg viewBox="0 0 64 64"><path d="M32 6l4 20 20 4-20 4-4 24-4-24-20-4 20-4z"/><line x1="18" y1="18" x2="24" y2="24"/><line x1="46" y1="18" x2="40" y2="24"/><line x1="18" y1="46" x2="24" y2="40"/><line x1="46" y1="46" x2="40" y2="40"/></svg>`
+    clef: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    notes: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>`,
+    star: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>`
   };
 
   function pluralTickets(n) {
