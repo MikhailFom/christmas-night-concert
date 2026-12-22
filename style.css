@@ -1,7 +1,7 @@
 :root { --bg-deep: #020A1A; --border-glow: rgba(92,195,247,0.28); --text-light: #EAF5FF; --text-muted: #B6D2EE; --accent: #5CC3F7; --grad-start: #1C70D0; --grad-end: #F0FBFF; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background: var(--bg-deep) url("img/stars_bg.jpg") center/cover no-repeat; color: var(--text-light); font-family: "Montserrat", sans-serif; line-height: 1.45; }
-.fixed-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 30% 58% at 50% 50%, rgba(2,10,26,0) 45%, rgba(2,10,26,0.92) 78%, #020A1A 100%), url("img/poster_scene.jpg") center/auto 100% no-repeat; }
+.fixed-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle 28vh at 50% 22%, rgba(160,228,255,0.26) 0%, rgba(92,195,247,0.08) 45%, transparent 75%), radial-gradient(ellipse 34% 66% at 50% 38%, rgba(2,10,26,0) 48%, rgba(2,10,26,0.9) 80%, #020A1A 100%), url("img/poster_scene.jpg") center/auto 100% no-repeat; }
 #starsCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .screen-layout { position: relative; z-index: 2; height: 100svh; max-width: 1560px; margin: 0 auto; padding: 24px 36px; display: grid; grid-template-columns: 1fr minmax(360px, 52vh) 1fr; gap: 28px; align-items: stretch; }
 .side-panel { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; }
