@@ -314,5 +314,30 @@
   renderOrganizers();
   renderShareButtons();
   initModal();
+  function initCountdown() {
+    const box = document.getElementById("countdownBox");
+    if (!box) return;
+    const target = new Date(concert.дата_iso || "2027-01-10T17:00:00+07:00").getTime();
+    const dEl = document.getElementById("cdDays"), hEl = document.getElementById("cdHours"), mEl = document.getElementById("cdMins"), sEl = document.getElementById("cdSecs");
+    const duEl = document.getElementById("cdDaysUnit"), huEl = document.getElementById("cdHoursUnit"), muEl = document.getElementById("cdMinsUnit"), suEl = document.getElementById("cdSecsUnit");
+    const decl = (n, f) => { const m10 = n % 10, m100 = n % 100; return (m10 === 1 && m100 !== 11) ? f[0] : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? f[1] : f[2]; };
+    const pad = (n) => String(n).padStart(2, "0");
+    let timer = null;
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) { box.innerHTML = "<p class='countdown-done'>Концерт уже начался — ждём вас!</p>"; clearInterval(timer); return; }
+      const sec = Math.floor(diff / 1000);
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      dEl.textContent = pad(d); hEl.textContent = pad(h); mEl.textContent = pad(m); sEl.textContent = pad(s);
+      duEl.textContent = decl(d, ["ДЕНЬ","ДНЯ","ДНЕЙ"]); huEl.textContent = decl(h, ["ЧАС","ЧАСА","ЧАСОВ"]);
+      muEl.textContent = decl(m, ["МИНУТА","МИНУТЫ","МИНУТ"]); suEl.textContent = decl(s, ["СЕКУНДА","СЕКУНДЫ","СЕКУНД"]);
+    }
+    function start() { tick(); if (!timer) timer = setInterval(tick, 1000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
+  }
+
+  initCountdown();
   initStars();
 })();
