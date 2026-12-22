@@ -231,53 +231,69 @@
 
   function initStars() {
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || ["slow-2g", "2g", "3g"].includes(conn.effectiveType))) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    const slowNet = conn && (conn.saveData || /(^2g|^3g)/i.test(conn.effectiveType || ""));
+    if (slowNet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = document.getElementById("starsCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let stars = [], meteors = [], nextMeteorAt = performance.now() + 1800;
+
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 16;
+    const sCtx = sprite.getContext("2d");
+    const g = sCtx.createRadialGradient(8, 8, 0.5, 8, 8, 7.5);
+    g.addColorStop(0, "rgba(240,251,255,1)");
+    g.addColorStop(0.45, "rgba(182,226,255,0.55)");
+    g.addColorStop(1, "rgba(92,195,247,0)");
+    sCtx.fillStyle = g;
+    sCtx.fillRect(0, 0, 16, 16);
+
+    let stars = [], meteors = [], nextMeteorAt = performance.now() + 2000;
+    let running = false, raf = null, lastTime = 0;
+    const interval = 1000 / 30;
 
     function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 20000));
+      canvas.width = Math.max(320, Math.floor(window.innerWidth * 0.5));
+      canvas.height = Math.max(240, Math.floor(window.innerHeight * 0.5));
+      const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 6500));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        r: Math.random() * 1.4 + 0.4, phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.015 + 0.005
+        size: Math.random() * 4.5 + 2.2, phase: Math.random() * 6.28, speed: Math.random() * 0.03 + 0.01
       }));
     }
 
     function draw(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(draw);
+      if (now - lastTime < interval) return;
+      lastTime = now;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const s of stars) {
         s.phase += s.speed;
-        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
-        ctx.fillStyle = `rgba(234, 245, 255, ${a.toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.drawImage(sprite, s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
       }
+      ctx.globalAlpha = 1;
       if (now >= nextMeteorAt) {
-        meteors.push({ x: Math.random() * canvas.width * 0.85 + canvas.width * 0.1, y: Math.random() * canvas.height * 0.35, vx: -(Math.random() * 6 + 7), vy: Math.random() * 3.5 + 3.5, alpha: 1 });
-        nextMeteorAt = now + 3500 + Math.random() * 4500;
+        meteors.push({ x: Math.random() * canvas.width * 0.85 + canvas.width * 0.1, y: Math.random() * canvas.height * 0.35, vx: -(Math.random() * 4 + 4.5), vy: Math.random() * 2 + 2.2, alpha: 0.95 });
+        nextMeteorAt = now + 4000 + Math.random() * 4500;
       }
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
-        m.x += m.vx; m.y += m.vy; m.alpha -= 0.016;
+        m.x += m.vx; m.y += m.vy; m.alpha -= 0.032;
         if (m.alpha <= 0) { meteors.splice(i, 1); continue; }
-        const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 10, m.y - m.vy * 10);
-        g.addColorStop(0, `rgba(240, 251, 255, ${m.alpha.toFixed(2)})`);
-        g.addColorStop(0.4, `rgba(92, 195, 247, ${(m.alpha * 0.6).toFixed(2)})`);
-        g.addColorStop(1, "rgba(28, 112, 208, 0)");
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 10, m.y - m.vy * 10); ctx.stroke();
+        ctx.strokeStyle = `rgba(210,242,255,${m.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 7, m.y - m.vy * 7); ctx.stroke();
       }
-      requestAnimationFrame(draw);
     }
+
+    function start() { if (!running && !document.hidden) { running = true; lastTime = performance.now(); raf = requestAnimationFrame(draw); } }
+    function stop() { running = false; if (raf) { cancelAnimationFrame(raf); raf = null; } }
 
     resize();
     window.addEventListener("resize", resize);
-    requestAnimationFrame(draw);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
   }
 
   function initModal() {
