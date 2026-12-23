@@ -59,14 +59,14 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
 .meta-kicker { font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.28em; color: var(--accent); margin-bottom: 8px; }
 .meta-date { margin: 0 0 10px; font-family: "Cormorant Garamond", serif; font-size: var(--fs-h2); white-space: nowrap; font-weight: 600; line-height: 1; letter-spacing: 0.05em; text-shadow: 0 2px 18px rgba(2,10,26,0.95); }
 .meta-address { color: var(--text-light); text-decoration: none; font-size: var(--fs-h3); font-weight: 500; opacity: 0.92; }
-.map-hint-link { margin-top: 10px; padding: 5px 13px; border-radius: var(--radius-pill); border: var(--border-card); background: rgba(7,21,48,0.55); color: var(--accent); text-decoration: none; font-size: var(--fs-body); letter-spacing: 0.03em; }
+.map-hint-link { margin-top: 10px; padding: 7px 14px; border-radius: var(--radius-btn); border: var(--border-subtle); background: rgba(2,10,26,0.62); color: var(--text-light); text-decoration: none; font-size: var(--fs-ui); font-weight: 500; letter-spacing: 0.03em; transition: border-color 0.2s, background 0.2s; }
 .map-hint-link:hover { border-color: var(--accent); background: rgba(16,48,102,0.75); }
 .share-open { width: 100%; padding: 12px 14px; border-radius: var(--radius-card); background: linear-gradient(135deg, rgba(16,48,102,0.45), rgba(5,17,42,0.68)); border: var(--border-card); display: flex; flex-direction: column; gap: 8px; }
 .share-label { margin: 0; font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); text-align: center; }
 .share-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
 .share-btn { padding: 7px 6px; border-radius: var(--radius-btn); border: var(--border-card); background: rgba(2,10,26,0.62); color: var(--text-light); font-family: inherit; font-size: var(--fs-ui); font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
 .share-btn:hover { border-color: var(--accent); background: rgba(16,48,102,0.75); }
-.share-btn:last-child { grid-column: 1 / -1; background: rgba(92,195,247,0.1); color: #DCEEFF; }
+.share-btn:last-child { grid-column: 1 / -1; }
 .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(2,10,26,0.84); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .modal-overlay[hidden] { display: none; }
 .modal-dialog { position: relative; width: 100%; max-width: 500px; background: linear-gradient(180deg, #071736, #030D22); border: var(--border-card); border-radius: var(--radius-card); padding: 26px 24px; }
