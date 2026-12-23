@@ -919,9 +919,7 @@ body.modal-open {
 .max-help-overlay {
   overscroll-behavior: contain;
 }
-.modal-card,
-.modal-content,
-.booking-modal-card {
+.modal-dialog {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
