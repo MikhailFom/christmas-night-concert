@@ -594,8 +594,48 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   hotspot.setAttribute("aria-label", "Зажечь Вифлеемскую звезду");
   document.body.appendChild(hotspot);
 
+  function syncStarGeometry() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const imgRatio = 1402 / 1122;
+    let imgW, imgH, offsetX, offsetY;
+
+    if (vw <= 699) {
+      const scale = Math.max(vw / 1122, vh / 1402);
+      imgW = 1122 * scale;
+      imgH = 1402 * scale;
+      offsetX = (vw - imgW) / 2;
+      offsetY = 82;
+    } else if (vw <= 1060 && vh > vw) {
+      const scale = Math.max(vw / 1122, vh / 1402);
+      imgW = 1122 * scale;
+      imgH = 1402 * scale;
+      offsetX = (vw - imgW) / 2;
+      offsetY = -26;
+    } else {
+      imgH = vh;
+      imgW = vh / imgRatio;
+      offsetX = (vw - imgW) / 2;
+      offsetY = 0;
+    }
+
+    const starX = offsetX + imgW * 0.5059;
+    const starY = offsetY + imgH * 0.1094;
+    const mangerY = offsetY + imgH * 0.793;
+
+    [scene, hotspot].forEach((el) => {
+      el.style.setProperty("--star-x", `${starX.toFixed(1)}px`);
+      el.style.setProperty("--star-y", `${starY.toFixed(1)}px`);
+      el.style.setProperty("--manger-y", `${mangerY.toFixed(1)}px`);
+    });
+  }
+
+  syncStarGeometry();
+  window.addEventListener("resize", syncStarGeometry);
+
   let burstTimer = null;
-  hotspot.addEventListener("click", () => {
+  hotspot.addEventListener("click", (ev) => {
+    ev.stopPropagation();
     scene.classList.toggle("star-lit");
     scene.classList.remove("star-burst");
     void scene.offsetWidth;
