@@ -99,7 +99,7 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
 .countdown-grid { display: flex; align-items: center; justify-content: center; gap: 5px; }
 .cd-cell { flex: 1 1 0; width: auto; min-width: 0; padding: 6px 2px; border-radius: var(--radius-btn); background: rgba(2,10,26,0.55); border: var(--border-card); display: flex; flex-direction: column; align-items: center; }
 .cd-val { font-family: "Cormorant Garamond", serif; font-size: var(--fs-h2); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-light); }
-.cd-unit { margin-top: 4px; font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.12em; color: var(--text-muted); }
+.cd-unit { margin-top: 4px; font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.01em; color: var(--text-muted); }
 .cd-sep { font-family: "Cormorant Garamond", serif; font-size: var(--fs-h3); color: var(--accent); opacity: 0.75; padding-bottom: 12px; }
 .countdown-done { margin: 0; font-family: "Cormorant Garamond", serif; font-size: var(--fs-h3); font-style: italic; color: var(--text-light); }
 
@@ -439,7 +439,7 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
   .cd-cell {
     min-width: 0;
     flex: 1;
-    max-width: 64px;
+    max-width: none;
     padding: 6px 2px;
   }
   .cd-val {
@@ -447,7 +447,7 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
   }
   .cd-unit {
     font-size: var(--fs-ui);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em;
   }
   .cd-sep {
     font-size: var(--fs-h2);
