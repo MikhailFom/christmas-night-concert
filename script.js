@@ -11,6 +11,14 @@
     star: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>`
   };
 
+  function fixTypography(str) {
+    let s = String(str || "");
+    if (!s) return s;
+    s = s.replace(/\s+([—–])/g, "\u00A0$1").replace(/(\b\d+)\s+([А-ЯЁа-яёA-Za-z]+)/g, "$1\u00A0$2");
+    const re = /(^|[\s(«"])(в|во|на|с|со|к|ко|о|об|обо|от|по|из|за|у|и|а|но|да|не|ни|же|ли|бы|до|для|без|при|про|над|под|или|как|что)\s+/gi;
+    return s.replace(re, "$1$2\u00A0").replace(re, "$1$2\u00A0");
+  }
+
   function pluralTickets(n) {
     const m10 = n % 10, m100 = n % 100;
     if (m10 === 1 && m100 !== 11) return "пригласительный билет";
@@ -57,7 +65,7 @@
       try {
         ok = document.execCommand("copy");
       } catch (e) {}
-      ta.remove();
+      ta.remove(); if (window.getSelection) { window.getSelection().removeAllRanges(); }
     }
     return ok;
   }
@@ -120,7 +128,7 @@
   }
 
   function renderMainContent() {
-    const setText = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    const setText = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = fixTypography(v); };
     setText("ageBadge", concert.возраст);
     setText("heroKicker", concert.надзаголовок);
     setText("heroTitle", concert.название);
@@ -151,7 +159,7 @@
         (c.абзацы || []).forEach(txt => {
           const p = document.createElement("p");
           p.className = "ev-accent-text";
-          p.textContent = txt;
+          p.textContent = fixTypography(txt);
           card.appendChild(p);
         });
       } else {
@@ -167,7 +175,7 @@
         head.append(ico, badge);
         const p = document.createElement("p");
         p.className = "ev-item-text";
-        p.textContent = c.текст || "";
+        p.textContent = fixTypography(c.текст || "");
         card.append(head, p);
       }
       stack.appendChild(card);
@@ -321,7 +329,7 @@
     const ogImgUrl = ogImgMeta ? ogImgMeta.content : (fallbackSiteUrl + "img/og_preview.jpg");
     const pageUrl = window.location.href.startsWith("http") ? window.location.href : fallbackSiteUrl;
     const rawInvite = (concert.текст_приглашения || "Приглашаем на рождественский концерт «Ночь, изменившая мир» (12+)!").replace(/[:\s]+$/, "");
-    const invite = rawInvite;
+    const invite = fixTypography(rawInvite);
     const full = `${invite}\n${pageUrl}`;
 
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.share) {
@@ -558,7 +566,7 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
       document.body.appendChild(ta);
       ta.select();
       try { ok = document.execCommand("copy"); } catch (e) {}
-      ta.remove();
+      ta.remove(); if (window.getSelection) { window.getSelection().removeAllRanges(); }
     }
     if (ok) {
       toast.classList.add("is-visible");
