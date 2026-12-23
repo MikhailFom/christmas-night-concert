@@ -352,23 +352,7 @@
           setTimeout(() => { b.innerHTML = prev; }, 2000);
         } catch (e) {}
       });
-      const mobRow = document.createElement("div");
-      mobRow.className = "share-mobile-row";
-      const copyInvBtn = document.createElement("button");
-      copyInvBtn.type = "button";
-      copyInvBtn.className = "share-btn share-copy-mobile-btn";
-      copyInvBtn.textContent = "Скопировать";
-      copyInvBtn.title = "Скопировать текст приглашения";
-      copyInvBtn.addEventListener("click", async () => {
-        const ok = await copyTextSafe(shareText);
-        if (ok) {
-          copyInvBtn.textContent = "Скопировано ✓";
-          setTimeout(() => { copyInvBtn.textContent = "Скопировать"; }, 2200);
-          showToast("Текст приглашения скопирован ✓", 3000);
-        }
-      });
-      mobRow.append(b, copyInvBtn);
-      wrap.appendChild(mobRow);
+      wrap.appendChild(b);
       return;
     }
 
