@@ -343,6 +343,8 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
     right: 0;
     height: 112px;
     background:
+      radial-gradient(ellipse 14px 108px at 50.36% 112px, rgba(225, 246, 255, 0.34) 0%, rgba(155, 218, 255, 0.14) 44%, transparent 100%),
+      radial-gradient(ellipse 46px 96px at 50.36% 112px, rgba(120, 200, 255, 0.14) 0%, transparent 80%),
       linear-gradient(180deg, rgba(2,10,26,0.28) 0%, rgba(2,10,26,0.08) 70%, transparent 100%),
       url("img/stars_bg.jpg") center top / cover no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.92) 68%, transparent 100%);
