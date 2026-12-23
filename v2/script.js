@@ -1,0 +1,478 @@
+(function () {
+  const cfg = window.НАСТРОЙКИ_САЙТА || {};
+  const concert = cfg.КОНЦЕРТ || {};
+  const cards = Array.isArray(cfg.КАРТОЧКИ_ВЕЧЕРА) ? cfg.КАРТОЧКИ_ВЕЧЕРА : [];
+  const organizers = Array.isArray(cfg.ОРГАНИЗАТОРЫ) ? cfg.ОРГАНИЗАТОРЫ : [];
+  let ticketCount = 2;
+
+  const ICONS = {
+    clef: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    notes: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>`,
+    star: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>`
+  };
+
+  function pluralTickets(n) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return "пригласительный билет";
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "пригласительных билета";
+    return "пригласительных билетов";
+  }
+
+  function buildBookingMessage() {
+    const title = concert.название ? `«${concert.название}»` : "«Ночь, изменившая мир»";
+    const dt = concert.дата_и_время || "10 января, 17:00";
+    return `Здравствуйте! Хочу забронировать ${ticketCount} ${pluralTickets(ticketCount)} на рождественский концерт ${title} (${dt}).`;
+  }
+
+  function showToast(text, duration = 3000) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), duration);
+  }
+
+  async function copyTextSafe(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function renderMainContent() {
+    const setText = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    setText("ageBadge", concert.возраст);
+    setText("heroKicker", concert.надзаголовок);
+    setText("heroTitle", concert.название);
+    setText("heroSubtitle", concert.подзаголовок);
+    setText("heroDate", concert.дата_и_время);
+    setText("entryNote", concert.условие_входа);
+
+    const addr = [concert.город, concert.адрес].filter(Boolean).join(", ");
+    setText("heroAddress", addr);
+    const mapUrl = new URL("https://yandex.ru" + "/maps/");
+    mapUrl.searchParams.set("text", addr || "г. Томск, пер. Добролюбова, 41");
+    ["heroAddressLink", "mapBtnBottom"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = mapUrl.toString();
+    });
+
+    const stack = document.getElementById("eveningStack");
+    if (!stack) return;
+    stack.innerHTML = "";
+    const ordered = [
+      ...cards.filter(c => c.тип === "акцент"),
+      ...cards.filter(c => c.тип !== "акцент")
+    ];
+    ordered.forEach((c) => {
+      const card = document.createElement("article");
+      if (c.тип === "акцент") {
+        card.className = "ev-item accent-item";
+        (c.абзацы || []).forEach(txt => {
+          const p = document.createElement("p");
+          p.className = "ev-accent-text";
+          p.textContent = txt;
+          card.appendChild(p);
+        });
+      } else {
+        card.className = "ev-item";
+        const head = document.createElement("div");
+        head.className = "ev-item-head";
+        const ico = document.createElement("span");
+        ico.className = "ev-mini-icon";
+        ico.innerHTML = ICONS[c.иконка] || ICONS.star;
+        const badge = document.createElement("span");
+        badge.className = "ev-mini-pill";
+        badge.textContent = c.плашка || "";
+        head.append(ico, badge);
+        const p = document.createElement("p");
+        p.className = "ev-item-text";
+        p.textContent = c.текст || "";
+        card.append(head, p);
+      }
+      stack.appendChild(card);
+    });
+  }
+
+  function renderOrganizers() {
+    const msg = buildBookingMessage();
+    const prev = document.getElementById("bookingMessagePreview");
+    const cnt = document.getElementById("ticketCountValue");
+    if (prev) prev.textContent = msg;
+    if (cnt) cnt.textContent = String(ticketCount);
+
+    const list = document.getElementById("organizersList");
+    if (!list) return;
+    list.innerHTML = "";
+    organizers.forEach((org) => {
+      const card = document.createElement("div");
+      card.className = "organizer-card";
+      const name = document.createElement("p");
+      name.className = "organizer-name";
+      name.textContent = org.имя || "Организатор";
+      const grid = document.createElement("div");
+      grid.className = "contact-grid";
+
+      if (org.телеграм) {
+        const tg = document.createElement("a");
+        tg.className = "contact-btn";
+        const u = new URL("https://t.me" + "/" + encodeURIComponent(String(org.телеграм).replace(/^@/, "")));
+        u.searchParams.set("text", msg);
+        tg.href = u.toString();
+        tg.target = "_blank";
+        tg.rel = "noopener";
+        tg.textContent = "Telegram";
+        grid.appendChild(tg);
+      }
+
+      if (org.макс) {
+        const mx = document.createElement("a");
+        mx.className = "contact-btn";
+        const raw = String(org.макс).trim();
+        const url = /^https?:\/\//i.test(raw) ? raw : "https://max.ru" + "/u/" + encodeURIComponent(raw.replace(/^@/, ""));
+        mx.href = url;
+        mx.target = "_blank";
+        mx.rel = "noopener";
+        mx.textContent = "MAX (текст скопируется)";
+        mx.addEventListener("click", async (e) => {
+          e.preventDefault();
+          await copyTextSafe(buildBookingMessage());
+          showToast("Текст заявки скопирован! Вставьте его в чат MAX", 3500);
+          setTimeout(() => window.open(url, "_blank", "noopener"), 450);
+        });
+        grid.appendChild(mx);
+      }
+
+      if (org.телефон) {
+        const digits = String(org.телефон).replace(/[^\d+]/g, "");
+        const tel = document.createElement("a");
+        tel.className = "contact-btn";
+        tel.href = "tel:" + digits;
+        tel.textContent = "Позвонить";
+        const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+        const sms = document.createElement("a");
+        sms.className = "contact-btn";
+        sms.href = `sms:${digits}${sep}body=${encodeURIComponent(msg)}`;
+        sms.textContent = "Отправить СМС";
+        grid.append(tel, sms);
+      }
+
+      card.append(name, grid);
+      list.appendChild(card);
+    });
+  }
+
+  function renderShareButtons() {
+    const wrap = document.getElementById("shareButtons");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const pageUrl = window.location.href.startsWith("http") ? window.location.href : "";
+    const invite = concert.текст_приглашения || "Приглашаем на рождественский концерт «Ночь, изменившая мир» (12+)!";
+    const full = pageUrl ? `${invite} ${pageUrl}` : invite;
+
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.share) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "share-btn";
+      b.textContent = "Поделиться афишей";
+      const shareText = pageUrl ? `${invite}\n\n${pageUrl}` : invite;
+      b.addEventListener("click", () => navigator.share({ text: shareText }).catch(() => {}));
+      wrap.appendChild(b);
+      return;
+    }
+
+    const tg = new URL("https://t.me" + "/share/url");
+    if (pageUrl) tg.searchParams.set("url", pageUrl);
+    tg.searchParams.set("text", invite);
+
+    const vk = new URL("https://vk.com" + "/share.php");
+    if (pageUrl) vk.searchParams.set("url", pageUrl);
+    vk.searchParams.set("title", "Рождественский концерт «Ночь, изменившая мир» (12+)");
+
+    [{ l: "Telegram", h: tg.toString() }, { l: "ВКонтакте", h: vk.toString() }].forEach(i => {
+      const a = document.createElement("a");
+      a.className = "share-btn";
+      a.href = i.h;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = i.l;
+      wrap.appendChild(a);
+    });
+
+    const mx = document.createElement("button");
+    mx.type = "button";
+    mx.className = "share-btn";
+    mx.textContent = "MAX";
+    mx.addEventListener("click", async () => {
+      await copyTextSafe(full);
+      showToast("Приглашение скопировано — вставьте его в чат MAX", 3500);
+      setTimeout(() => window.open("https://max.ru", "_blank", "noopener"), 450);
+    });
+
+    const cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "share-btn";
+    cp.textContent = "Скопировать приглашение";
+    cp.addEventListener("click", async () => { await copyTextSafe(full); showToast("Текст приглашения скопирован"); });
+    wrap.append(mx, cp);
+  }
+
+  function initStars() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowNet = conn && (conn.saveData || /(^2g|^3g)/i.test(conn.effectiveType || ""));
+    if (slowNet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.getElementById("starsCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 16;
+    const sCtx = sprite.getContext("2d");
+    const g = sCtx.createRadialGradient(8, 8, 0.5, 8, 8, 7.5);
+    g.addColorStop(0, "rgba(240,251,255,1)");
+    g.addColorStop(0.45, "rgba(182,226,255,0.55)");
+    g.addColorStop(1, "rgba(92,195,247,0)");
+    sCtx.fillStyle = g;
+    sCtx.fillRect(0, 0, 16, 16);
+
+    let stars = [], meteors = [], nextMeteorAt = performance.now() + 2000;
+    let running = false, raf = null, lastTime = 0;
+    const interval = 1000 / 30;
+
+    function resize() {
+      canvas.width = Math.max(320, Math.floor(window.innerWidth * 0.5));
+      canvas.height = Math.max(240, Math.floor(window.innerHeight * 0.5));
+      const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 6500));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: Math.random() * 4.5 + 2.2, phase: Math.random() * 6.28, speed: Math.random() * 0.03 + 0.01
+      }));
+    }
+
+    function draw(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(draw);
+      if (now - lastTime < interval) return;
+      lastTime = now;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.phase += s.speed;
+        ctx.globalAlpha = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.drawImage(sprite, s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
+      }
+      ctx.globalAlpha = 1;
+      if (now >= nextMeteorAt) {
+        meteors.push({ x: Math.random() * canvas.width * 0.85 + canvas.width * 0.1, y: Math.random() * canvas.height * 0.35, vx: -(Math.random() * 4 + 4.5), vy: Math.random() * 2 + 2.2, alpha: 0.95 });
+        nextMeteorAt = now + 4000 + Math.random() * 4500;
+      }
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx; m.y += m.vy; m.alpha -= 0.032;
+        if (m.alpha <= 0) { meteors.splice(i, 1); continue; }
+        ctx.strokeStyle = `rgba(210,242,255,${m.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 7, m.y - m.vy * 7); ctx.stroke();
+      }
+    }
+
+    function start() { if (!running && !document.hidden) { running = true; lastTime = performance.now(); raf = requestAnimationFrame(draw); } }
+    function stop() { running = false; if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
+  }
+
+  function initModal() {
+    const modal = document.getElementById("bookingModal");
+    ["openBookingBtn", "openBookingBtnBottom"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => { renderOrganizers(); modal.hidden = false; });
+    });
+    document.getElementById("closeModalBtn")?.addEventListener("click", () => { modal.hidden = true; });
+    modal?.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal && !modal.hidden) modal.hidden = true; });
+    document.getElementById("decTicketsBtn")?.addEventListener("click", () => { if (ticketCount > 1) { ticketCount--; renderOrganizers(); } });
+    document.getElementById("incTicketsBtn")?.addEventListener("click", () => { if (ticketCount < 20) { ticketCount++; renderOrganizers(); } });
+    document.getElementById("copyMsgBtn")?.addEventListener("click", async () => { await copyTextSafe(buildBookingMessage()); showToast("Текст заявки скопирован"); });
+  }
+
+  renderMainContent();
+  renderOrganizers();
+  renderShareButtons();
+  initModal();
+  function initCountdown() {
+    const box = document.getElementById("countdownBox");
+    if (!box) return;
+    const target = new Date(concert.дата_iso || "2027-01-10T17:00:00+07:00").getTime();
+    const dEl = document.getElementById("cdDays"), hEl = document.getElementById("cdHours"), mEl = document.getElementById("cdMins"), sEl = document.getElementById("cdSecs");
+    const duEl = document.getElementById("cdDaysUnit"), huEl = document.getElementById("cdHoursUnit"), muEl = document.getElementById("cdMinsUnit"), suEl = document.getElementById("cdSecsUnit");
+    const decl = (n, f) => { const m10 = n % 10, m100 = n % 100; return (m10 === 1 && m100 !== 11) ? f[0] : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? f[1] : f[2]; };
+    const pad = (n) => String(n).padStart(2, "0");
+    let timer = null;
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) { box.innerHTML = "<p class='countdown-done'>Концерт уже начался — ждём вас!</p>"; clearInterval(timer); return; }
+      const sec = Math.floor(diff / 1000);
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      dEl.textContent = pad(d); hEl.textContent = pad(h); mEl.textContent = pad(m); sEl.textContent = pad(s);
+      duEl.textContent = decl(d, ["ДЕНЬ","ДНЯ","ДНЕЙ"]); huEl.textContent = decl(h, ["ЧАС","ЧАСА","ЧАСОВ"]);
+      muEl.textContent = decl(m, ["МИНУТА","МИНУТЫ","МИНУТ"]); suEl.textContent = decl(s, ["СЕКУНДА","СЕКУНДЫ","СЕКУНД"]);
+    }
+    function start() { tick(); if (!timer) timer = setInterval(tick, 1000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
+  }
+
+  initCountdown();
+  initStars();
+})();
+/* === INTERACTIVE STAR GLOW === */
+(function initInteractiveStar() {
+  const scene = document.querySelector(".fixed-scene");
+  if (!scene) return;
+  const beam = document.createElement("div");
+  beam.className = "star-beam";
+  const cityReveal = document.createElement("div");
+  cityReveal.className = "city-reveal";
+  const manger = document.createElement("div");
+  manger.className = "manger-glow";
+  scene.appendChild(cityReveal);
+  scene.appendChild(beam);
+  scene.appendChild(manger);
+  const hotspot = document.createElement("button");
+  hotspot.type = "button";
+  hotspot.className = "star-hotspot";
+  hotspot.setAttribute("aria-label", "Зажечь Вифлеемскую звезду");
+  document.body.appendChild(hotspot);
+
+  function syncStarGeometry() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const imgRatio = 1402 / 1122;
+    let imgW, imgH, offsetX, offsetY;
+
+    if (vw <= 699) {
+      const scale = Math.max(vw / 1122, vh / 1402);
+      imgW = 1122 * scale;
+      imgH = 1402 * scale;
+      offsetX = (vw - imgW) / 2;
+      offsetY = 0;
+    } else if (vw <= 1060 && vh > vw) {
+      const scale = Math.max(vw / 1122, vh / 1402);
+      imgW = 1122 * scale;
+      imgH = 1402 * scale;
+      offsetX = (vw - imgW) / 2;
+      offsetY = -26;
+    } else {
+      imgH = vh;
+      imgW = vh / imgRatio;
+      offsetX = (vw - imgW) / 2;
+      offsetY = 0;
+    }
+
+    const starX = offsetX + imgW * 0.5059;
+    const starY = offsetY + imgH * 0.1094;
+    const mangerY = offsetY + imgH * 0.793;
+
+    [scene, hotspot].forEach((el) => {
+      el.style.setProperty("--star-x", `${starX.toFixed(1)}px`);
+      el.style.setProperty("--star-y", `${starY.toFixed(1)}px`);
+      el.style.setProperty("--manger-y", `${mangerY.toFixed(1)}px`);
+    });
+  }
+
+  syncStarGeometry();
+  window.addEventListener("resize", syncStarGeometry);
+
+  let burstTimer = null;
+  hotspot.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    scene.classList.toggle("star-lit");
+    scene.classList.remove("star-burst");
+    void scene.offsetWidth;
+    scene.classList.add("star-burst");
+    clearTimeout(burstTimer);
+    burstTimer = setTimeout(() => scene.classList.remove("star-burst"), 1400);
+  });
+})();
+
+/* === BACKGROUND MUSIC === */
+(function initBackgroundMusic() {
+  const mCfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.МУЗЫКА) || null;
+  if (!mCfg || !mCfg.включена || !mCfg.файл) return;
+
+  const audio = new Audio(/^(https?:|data:|\/)/.test(mCfg.файл) ? mCfg.файл : "../" + mCfg.файл);
+  audio.loop = true;
+  audio.preload = "metadata";
+  audio.volume = Math.min(1, Math.max(0, Number(mCfg.громкость) || 0.45));
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "music-toggle";
+  btn.hidden = true;
+  btn.setAttribute("aria-label", "Включить или выключить музыку");
+
+  const iconOn = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  const iconOff = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+  const STORAGE_KEY = "concert_music_muted";
+  let userMuted = localStorage.getItem(STORAGE_KEY) === "1";
+
+  function syncUi() {
+    const playing = !audio.paused && !audio.muted;
+    btn.classList.toggle("is-playing", playing);
+    btn.innerHTML = `${playing ? iconOn : iconOff}<span class="music-toggle-label">${playing ? "Звук вкл" : "Звук выкл"}</span>`;
+  }
+
+  audio.addEventListener("canplay", () => {
+    btn.hidden = false;
+    syncUi();
+  }, { once: true });
+
+  audio.addEventListener("error", () => {
+    btn.hidden = true;
+  });
+
+  document.body.appendChild(btn);
+  syncUi();
+
+  btn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (audio.paused) {
+      userMuted = false;
+      localStorage.setItem(STORAGE_KEY, "0");
+      audio.play().then(syncUi).catch(syncUi);
+    } else {
+      audio.pause();
+      userMuted = true;
+      localStorage.setItem(STORAGE_KEY, "1");
+      syncUi();
+    }
+  });
+
+  if (mCfg.автозапуск_при_касании && !userMuted) {
+    const unlock = () => {
+      if (!userMuted && audio.paused && !btn.hidden) {
+        audio.play().then(syncUi).catch(() => {});
+      }
+      ["pointerdown", "keydown"].forEach((e) => document.removeEventListener(e, unlock));
+    };
+    ["pointerdown", "keydown"].forEach((e) => document.addEventListener(e, unlock, { passive: true }));
+  }
+})();
+

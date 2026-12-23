@@ -120,11 +120,11 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
   .screen-layout {
     height: 100svh;
     max-height: 100svh;
-    padding: 18px 28px 22px;
+    padding: 18px 14px 22px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
-    gap: 14px 26px;
+    gap: 14px 68px;
     align-items: stretch;
   }
   .poster-center {
@@ -228,10 +228,7 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
   }
   .ticket-card {
     margin-top: 2px;
-    min-height: 174px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    min-height: 0;
   }
   .ticket-stub {
     padding: 11px 15px;
@@ -243,16 +240,19 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
     gap: 12px;
   }
   .booking-hint {
-    font-size: var(--fs-h2);
-    line-height: 1.38;
+    font-size: var(--fs-body);
+    line-height: 1.45;
   }
   .btn-primary {
     padding: 12px 16px;
     font-size: var(--fs-body); white-space: nowrap;
   }
   .event-meta-open {
-    margin: auto 0;
-    padding: 12px 10px;
+    margin: 18px 0 auto;
+    padding: 10px;
+  }
+  .share-open {
+    margin-top: auto;
   }
   .event-meta-open::before,
   .event-meta-open::after {
@@ -980,14 +980,14 @@ body.modal-open {
   }
   .screen-layout {
     grid-template-columns: 1fr minmax(300px, 64vh) 1fr;
-    padding: 34px 20px 8px;
+    padding: 34px 12px 8px;
     gap: 14px;
   }
   .panel-left {
-    max-width: 395px;
+    max-width: 365px;
   }
   .panel-right {
-    max-width: 375px;
+    max-width: 350px;
     gap: 7px;
   }
   .evening-heading {
