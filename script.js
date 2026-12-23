@@ -11,6 +11,7 @@
     star: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>`
   };
 
+/* === TYPOGRAPHY FIX === */
   function fixTypography(str) {
     let s = String(str || "");
     if (!s) return s;
@@ -19,6 +20,7 @@
     return s.replace(re, "$1$2\u00A0").replace(re, "$1$2\u00A0");
   }
 
+/* === TICKET PLURALIZATION === */
   function pluralTickets(n) {
     const m10 = n % 10, m100 = n % 100;
     if (m10 === 1 && m100 !== 11) return "пригласительный билет";
@@ -26,12 +28,14 @@
     return "пригласительных билетов";
   }
 
+/* === BOOKING MESSAGE BUILDER === */
   function buildBookingMessage() {
     const title = concert.название ? `«${concert.название}»` : "«Ночь, изменившая мир»";
     const dt = concert.дата_и_время || "10 января, 17:00";
     return `Здравствуйте! Хочу забронировать ${ticketCount} ${pluralTickets(ticketCount)} на рождественский концерт ${title} (${dt}).`;
   }
 
+/* === TOAST === */
   function showToast(text, duration = 3000) {
     const t = document.getElementById("toast");
     if (!t) return;
@@ -41,6 +45,7 @@
     t._timer = setTimeout(() => t.classList.remove("show"), duration);
   }
 
+/* === CLIPBOARD SAFE COPY === */
   async function copyTextSafe(text) {
     const str = String(text || "");
     if (!str) return false;
@@ -70,6 +75,7 @@
     return ok;
   }
 
+/* === MAX HELP MODAL === */
   function showMaxHelpModal(titleText, descText, targetUrl) {
     const finalUrl = targetUrl || ("https://web.max" + ".ru");
     let box = document.getElementById("maxHelpOverlay");
@@ -90,6 +96,7 @@
         </div>
       `;
       document.body.appendChild(box);
+/* === MODAL CLOSE HELPER === */
       const closeBox = () => {
         clearInterval(box._countdownTimer);
         box.classList.remove("is-open");
@@ -127,6 +134,7 @@
     }, 1000);
   }
 
+/* === RENDER: MAIN CONTENT FROM CONFIG === */
   function renderMainContent() {
     const setText = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = fixTypography(v); };
     setText("ageBadge", concert.возраст);
@@ -182,6 +190,7 @@
     });
   }
 
+/* === RENDER: ORGANIZERS === */
   function renderOrganizers() {
     const msg = buildBookingMessage();
     const prev = document.getElementById("bookingMessagePreview");
@@ -195,6 +204,7 @@
 
     const isMobileDev = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
+/* === RENDER: SYMBOL BUTTONS === */
     const makeSymbolBtn = (tag, svgHtml, labelText) => {
       const el = document.createElement(tag);
       el.className = "contact-btn contact-symbol-btn";
@@ -320,6 +330,7 @@
     });
   }
 
+/* === RENDER: SHARE BUTTONS === */
   function renderShareButtons() {
     const wrap = document.getElementById("shareButtons");
     if (!wrap) return;
@@ -397,6 +408,7 @@
     wrap.append(mx, cp);
   }
 
+/* === BACKGROUND STARS CANVAS === */
   function initStars() {
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     const slowNet = conn && (conn.saveData || /(^2g|^3g)/i.test(conn.effectiveType || ""));
@@ -464,6 +476,7 @@
     start();
   }
 
+/* === BOOKING MODAL === */
   function initModal() {
     const modal = document.getElementById("bookingModal");
     ["openBookingBtn", "openBookingBtnBottom"].forEach(id => {
@@ -481,6 +494,7 @@
   renderOrganizers();
   renderShareButtons();
   initModal();
+/* === COUNTDOWN TIMER === */
   function initCountdown() {
     const box = document.getElementById("countdownBox");
     if (!box) return;
@@ -511,6 +525,7 @@
 
 if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.slice(8), 10) || 0; document.documentElement.style.scrollbarWidth = "none"; window.addEventListener("load", () => { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 60); }); }
 
+/* === ADDRESS COPY TOAST === */
 (function initAddressCopy() {
   const addrEl = document.querySelector(".meta-address");
   if (!addrEl) return;
@@ -560,6 +575,7 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   });
 })();
 
+/* === INTERACTIVE STAR GLOW === */
 (function initInteractiveStar() {
   const scene = document.querySelector(".fixed-scene");
   if (!scene) return;
@@ -589,6 +605,7 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   });
 })();
 
+/* === BACKGROUND MUSIC === */
 (function initBackgroundMusic() {
   const mCfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.МУЗЫКА) || null;
   if (!mCfg || !mCfg.включена || !mCfg.файл) return;
@@ -653,6 +670,7 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   }
 })();
 
+/* === MODAL BACKGROUND SCROLL LOCK === */
 (function initModalScrollLock() {
   let savedY = 0;
   let locked = false;
