@@ -736,3 +736,18 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "aria-hidden", "style"] });
   syncBodyLock();
 })();
+
+/* === VARIANT TOGGLE BUTTON === */
+(function initVariantToggle() {
+  const cfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.ПЕРЕКЛЮЧАТЕЛЬ_МАКЕТА) || null;
+  if (!cfg || !cfg.включен) return;
+  const link = document.createElement("a");
+  link.className = "variant-toggle";
+  link.href = cfg.ссылка || "#";
+  link.setAttribute("aria-label", cfg.подпись || "Переключить макет");
+  link.textContent = cfg.подпись || "v.1";
+  if (!cfg.ссылка || cfg.ссылка === "#") {
+    link.addEventListener("click", (e) => e.preventDefault());
+  }
+  document.body.appendChild(link);
+})();
