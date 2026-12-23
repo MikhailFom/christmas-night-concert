@@ -330,9 +330,24 @@ html, body { margin: 0; padding: 0; height: 100svh; overflow: hidden; background
     height: 100svh;
     overflow: hidden;
     background:
-      linear-gradient(180deg, rgba(2,10,26,0) 0%, rgba(2,10,26,0) 45%, rgba(2,10,26,0.65) 72%, rgba(2,10,26,0.92) 100%),
-      url("img/poster_scene.jpg") center top / cover no-repeat;
-    
+      radial-gradient(circle 22vh at 50% 28%, rgba(168,232,255,0.26) 0%, rgba(92,195,247,0.08) 46%, transparent 74%),
+      linear-gradient(180deg, rgba(2,10,26,0.95) 0%, rgba(2,10,26,0.95) 78px, rgba(2,10,26,0.52) 94px, rgba(2,10,26,0) 118px),
+      linear-gradient(180deg, rgba(2,10,26,0) 0%, rgba(2,10,26,0.16) 40%, rgba(2,10,26,0.68) 66%, rgba(2,10,26,0.86) 100%),
+      url("img/poster_scene.jpg") center 82px / cover no-repeat;
+  }
+  .fixed-scene::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 112px;
+    background:
+      linear-gradient(180deg, rgba(2,10,26,0.28) 0%, rgba(2,10,26,0.08) 70%, transparent 100%),
+      url("img/stars_bg.jpg") center top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.92) 68%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.92) 68%, transparent 100%);
+    pointer-events: none;
   }
   
   .screen-layout {
@@ -591,8 +606,8 @@ input, textarea {
 /* === INTERACTIVE STAR GLOW === */
 .star-hotspot {
   position: fixed;
-  top: calc(11.8% - 65px);
-  left: 50%;
+  top: calc(10.63% - 65px);
+  left: 50.36%;
   transform: translateX(-50%);
   width: 130px;
   height: 130px;
@@ -600,7 +615,7 @@ input, textarea {
   border: 0;
   background: transparent;
   cursor: pointer;
-  z-index: 3;
+  z-index: 15;
   -webkit-tap-highlight-color: transparent;
 }
 .fixed-scene::after {
@@ -610,33 +625,34 @@ input, textarea {
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle 3.8vh at 50% 11.8%, rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
-    radial-gradient(circle 12vh at 50% 11.8%, rgba(135, 215, 255, 0.32) 0%, transparent 72%),
+    radial-gradient(circle 3.8vh at 50.36% 10.63%, rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
+    radial-gradient(circle 12vh at 50.36% 10.63%, rgba(135, 215, 255, 0.32) 0%, transparent 72%),
     radial-gradient(ellipse 7% 46% at 50% 34%, rgba(210, 242, 255, 0.2) 0%, transparent 78%);
   transition: opacity 0.65s ease;
 }
 @media (min-width: 700px) and (max-width: 1060px) and (orientation: portrait) {
   .star-hotspot {
-    top: calc(11.8% - 26px - 65px);
+    top: calc(10.63% - 26px - 65px);
   }
   .fixed-scene::after {
     background:
-      radial-gradient(circle 3.8vh at 50% calc(11.8% - 26px), rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
-      radial-gradient(circle 12vh at 50% calc(11.8% - 26px), rgba(135, 215, 255, 0.32) 0%, transparent 72%),
+      radial-gradient(circle 3.8vh at 50.36% calc(10.63% - 26px), rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
+      radial-gradient(circle 12vh at 50.36% calc(10.63% - 26px), rgba(135, 215, 255, 0.32) 0%, transparent 72%),
       radial-gradient(ellipse 9% 45% at 50% calc(34%), rgba(210, 242, 255, 0.2) 0%, transparent 78%);
   }
 }
 @media (max-width: 699px) {
   .star-hotspot {
     top: calc(37.4vw - 60px);
+    left: 50.36%;
     width: 120px;
     height: 120px;
   }
   .fixed-scene::after {
     background:
-      radial-gradient(circle 3.6vh at 50% calc(37.4vw), rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
-      radial-gradient(circle 10.5vh at 50% calc(37.4vw), rgba(135, 215, 255, 0.3) 0%, transparent 72%),
-      radial-gradient(ellipse 12% 38% at 50% calc(37.4vw + 18vh), rgba(210, 242, 255, 0.18) 0%, transparent 78%);
+      radial-gradient(circle 3.6vh at 50.36% calc(37.4vw), rgba(255, 252, 232, 0.94) 0%, rgba(190, 236, 255, 0.45) 45%, transparent 100%),
+      radial-gradient(circle 10.5vh at 50.36% calc(37.4vw), rgba(135, 215, 255, 0.3) 0%, transparent 72%),
+      radial-gradient(ellipse 12% 38% at 50.36% calc(37.4vw + 18vh), rgba(210, 242, 255, 0.18) 0%, transparent 78%);
   }
 }
 .fixed-scene.star-lit::after {
@@ -654,8 +670,8 @@ input, textarea {
 /* === STAR BEAM TO MANGER === */
 .star-beam {
   position: fixed;
-  top: 11.8%;
-  left: 50%;
+  top: 10.63%;
+  left: 50.36%;
   transform: translateX(-50%) scaleY(0);
   transform-origin: top center;
   width: 78px;
@@ -671,7 +687,7 @@ input, textarea {
 .manger-glow {
   position: fixed;
   top: 79.3%;
-  left: 50%;
+  left: 50.36%;
   transform: translate(-50%, -50%) scale(0.7);
   width: 110px;
   height: 54px;
@@ -694,7 +710,7 @@ input, textarea {
 }
 @media (min-width: 700px) and (max-width: 1060px) and (orientation: portrait) {
   .star-beam {
-    top: calc(11.8% - 26px);
+    top: calc(10.63% - 26px);
     height: 67%;
   }
   .manger-glow {
@@ -704,7 +720,8 @@ input, textarea {
 @media (max-width: 699px) {
   .star-beam {
     top: calc(37.4vw);
-    height: calc(79.3svh - (18.5vw + 82px));
+    left: 50.36%;
+    height: calc(66.5vw);
     width: 64px;
   }
   .manger-glow {
@@ -735,6 +752,7 @@ input, textarea {
   }
   .manger-glow {
     top: calc(82px + 85vw);
+    left: 50.36%;
     width: 84px;
     height: 44px;
     background:
@@ -743,6 +761,7 @@ input, textarea {
   }
   .star-beam {
     top: calc(37.4vw);
+    left: 50.36%;
     height: calc(66.5vw);
     width: 60px;
   }
