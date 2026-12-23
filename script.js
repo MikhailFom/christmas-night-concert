@@ -229,7 +229,20 @@
             showToast(`Номер ${formatted} скопирован ✓`, 3200);
           }
         });
-        name.append(sepDot, phoneLink);
+        const copyPhoneBtn = document.createElement("button");
+        copyPhoneBtn.type = "button";
+        copyPhoneBtn.className = "copy-mini-btn copy-phone-btn";
+        copyPhoneBtn.textContent = "Скопировать";
+        copyPhoneBtn.title = "Скопировать номер телефона";
+        copyPhoneBtn.addEventListener("click", async () => {
+          const ok = await copyTextSafe(formatted);
+          if (ok) {
+            copyPhoneBtn.textContent = "Скопировано ✓";
+            setTimeout(() => { copyPhoneBtn.textContent = "Скопировать"; }, 2200);
+            showToast(`Номер ${formatted} скопирован ✓`, 3200);
+          }
+        });
+        name.append(sepDot, phoneLink, copyPhoneBtn);
       }
 
       const grid = document.createElement("div");
@@ -331,7 +344,23 @@
           setTimeout(() => { b.innerHTML = prev; }, 2000);
         } catch (e) {}
       });
-      wrap.appendChild(b);
+      const mobRow = document.createElement("div");
+      mobRow.className = "share-mobile-row";
+      const copyInvBtn = document.createElement("button");
+      copyInvBtn.type = "button";
+      copyInvBtn.className = "share-btn share-copy-mobile-btn";
+      copyInvBtn.textContent = "Скопировать";
+      copyInvBtn.title = "Скопировать текст приглашения";
+      copyInvBtn.addEventListener("click", async () => {
+        const ok = await copyTextSafe(shareText);
+        if (ok) {
+          copyInvBtn.textContent = "Скопировано ✓";
+          setTimeout(() => { copyInvBtn.textContent = "Скопировать"; }, 2200);
+          showToast("Текст приглашения скопирован ✓", 3000);
+        }
+      });
+      mobRow.append(b, copyInvBtn);
+      wrap.appendChild(mobRow);
       return;
     }
 
