@@ -71,16 +71,16 @@
 
   <div class="modal-overlay" id="bookingModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
       <h3 class="modal-title">Бронирование билетов</h3>
       <p class="modal-desc">Укажите количество билетов — сообщение сформируется автоматически.</p>
 
       <div class="ticket-counter">
         <span class="counter-label">Количество билетов:</span>
         <div class="counter-controls">
-          <button type="button" class="counter-btn" id="decTicketsBtn">−</button>
+          <button type="button" class="counter-btn" id="decTicketsBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           <span class="counter-value" id="ticketCountValue">2</span>
-          <button type="button" class="counter-btn" id="incTicketsBtn">+</button>
+          <button type="button" class="counter-btn" id="incTicketsBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
         </div>
       </div>
 
@@ -97,6 +97,19 @@
   </div>
 
   <div class="toast" id="toast" role="status"></div>
+
+
+  <!-- Модальное окно истории Рождества -->
+  <div class="modal-overlay" id="story-modal" hidden>
+    <div class="modal-dialog story-dialog" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+      <button type="button" class="modal-close" id="story-close" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 class="modal-title" id="story-modal-title">История Рождества</h3>
+      <p class="modal-desc" id="story-modal-sub">Ночь, изменившая ход времён</p>
+      <div class="story-body" id="story-body"></div>
+      <blockquote class="story-quote" id="story-quote"></blockquote>
+      <button type="button" class="btn-primary full-btn story-done-btn" id="story-done">Закрыть</button>
+    </div>
+  </div>
 
   <script src="НАСТРОЙКИ.js?v=0.2.6"></script>
   <script src="script.js?v=0.2.6"></script>

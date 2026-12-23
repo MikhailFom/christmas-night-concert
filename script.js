@@ -636,7 +636,8 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   let burstTimer = null;
   hotspot.addEventListener("click", (ev) => {
     ev.stopPropagation();
-    scene.classList.toggle("star-lit");
+    const isLit = scene.classList.toggle("star-lit");
+    window.dispatchEvent(new CustomEvent("star:lit", { detail: { lit: isLit } }));
     scene.classList.remove("star-burst");
     void scene.offsetWidth;
     scene.classList.add("star-burst");
@@ -699,15 +700,13 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     }
   });
 
-  if (mCfg.автозапуск_при_касании && !userMuted) {
-    const unlock = () => {
-      if (!userMuted && audio.paused && !btn.hidden) {
-        audio.play().then(syncUi).catch(() => {});
-      }
-      ["pointerdown", "keydown"].forEach((e) => document.removeEventListener(e, unlock));
-    };
-    ["pointerdown", "keydown"].forEach((e) => document.addEventListener(e, unlock, { passive: true }));
-  }
+  window.addEventListener("star:lit", (ev) => {
+    if (ev.detail && ev.detail.lit && audio.paused && !btn.hidden) {
+      userMuted = false;
+      localStorage.setItem(STORAGE_KEY, "0");
+      audio.play().then(syncUi).catch(syncUi);
+    }
+  });
 })();
 
 /* === MODAL BACKGROUND SCROLL LOCK === */
@@ -750,4 +749,66 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     link.addEventListener("click", (e) => e.preventDefault());
   }
   document.body.appendChild(link);
+})();
+
+/* === CHRISTMAS STORY MODAL === */
+(function initChristmasStory() {
+  const sCfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.РОЖДЕСТВЕНСКАЯ_ИСТОРИЯ) || null;
+  const modal = document.getElementById("story-modal");
+  if (!sCfg || !sCfg.включена || !modal) return;
+
+  const titleEl = document.getElementById("story-modal-title");
+  const subEl = document.getElementById("story-modal-sub");
+  const bodyEl = document.getElementById("story-body");
+  const quoteEl = document.getElementById("story-quote");
+  const doneBtn = document.getElementById("story-done");
+  const closeBtn = document.getElementById("story-close");
+
+  if (titleEl && sCfg.заголовок) titleEl.textContent = sCfg.заголовок;
+  if (subEl && sCfg.подзаголовок) subEl.textContent = sCfg.подзаголовок;
+  if (bodyEl && Array.isArray(sCfg.абзацы)) {
+    bodyEl.innerHTML = sCfg.абзацы.map((p) => `<p>${p}</p>`).join("");
+  }
+  if (quoteEl) {
+    if (sCfg.цитата) {
+      quoteEl.textContent = sCfg.цитата;
+      quoteEl.hidden = false;
+    } else {
+      quoteEl.hidden = true;
+    }
+  }
+  if (doneBtn && sCfg.кнопка_закрыть) doneBtn.textContent = sCfg.кнопка_закрыть;
+
+  const quoteParagraphs = document.querySelectorAll("#eveningStack p");
+  quoteParagraphs.forEach((p) => {
+    const raw = p.textContent || "";
+    if (!/История Рождества/i.test(raw)) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "story-trigger";
+    btn.setAttribute("aria-label", "Читать историю Рождества");
+    btn.innerHTML = `<span>${raw.trim()}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    p.replaceWith(btn);
+    btn.addEventListener("click", openStory);
+  });
+
+  function openStory() {
+    modal.hidden = false;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeStory() {
+    modal.classList.remove("open");
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeStory);
+  if (doneBtn) doneBtn.addEventListener("click", closeStory);
+  modal.addEventListener("click", (ev) => {
+    if (ev.target === modal) closeStory();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !modal.hidden) closeStory();
+  });
 })();
