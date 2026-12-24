@@ -739,15 +739,12 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
 /* === VARIANT TOGGLE BUTTON === */
 (function initVariantToggle() {
   const cfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.ПЕРЕКЛЮЧАТЕЛЬ_МАКЕТА) || null;
-  if (!cfg || !cfg.включен) return;
+  if (!cfg || !cfg.включен || document.querySelector(".variant-toggle")) return;
   const link = document.createElement("a");
   link.className = "variant-toggle";
-  link.href = cfg.ссылка || "#";
-  link.setAttribute("aria-label", cfg.подпись || "Переключить макет");
-  link.textContent = cfg.подпись || "v.1";
-  if (!cfg.ссылка || cfg.ссылка === "#") {
-    link.addEventListener("click", (e) => e.preventDefault());
-  }
+  link.href = "v2/index.html";
+  link.setAttribute("aria-label", "Текущая версия v.1 — переключить на v.2");
+  link.textContent = "v.1";
   document.body.appendChild(link);
 })();
 

@@ -1080,7 +1080,7 @@ body.modal-open {
 
 /* === VARIANT TOGGLE BUTTON === */
 .variant-toggle {
-  position: fixed; top: 14px; left: 16px; z-index: 20;
+  position: fixed; top: 14px; left: 16px; z-index: 999;
   width: 38px; height: 38px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%; border: 1px solid rgba(92, 195, 247, 0.35);
@@ -1095,7 +1095,6 @@ body.modal-open {
 .variant-toggle:hover, .variant-toggle:focus-visible { opacity: 1; border-color: rgba(127, 212, 255, 0.65); background: rgba(12, 34, 74, 0.82); color: #EAF5FF; }
 .variant-toggle:active { transform: scale(0.95); }
 @media (max-width: 699px) { .variant-toggle { top: 10px; left: 10px; width: 36px; height: 36px; opacity: 0.86; } }
-@media (min-width: 700px) { .variant-toggle { display: none; } }
 
 /* === CHRISTMAS STORY TRIGGER & MODAL === */
 .story-trigger {
@@ -1195,3 +1194,6 @@ body.modal-open {
   .contact-btn { padding: 5px 2px; gap: 3px; }
   .contact-icon { width: 32px; height: 32px; }
 }
+
+/* === AUTO-VARIANT-VISIBILITY === */
+/* === /AUTO-VARIANT-VISIBILITY === */
