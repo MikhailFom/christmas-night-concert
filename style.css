@@ -1210,6 +1210,63 @@ body.modal-open {
 .variant-toggle:active { transform: scale(0.95); }
 @media (max-width: 699px) { .variant-toggle { top: 10px; left: 10px; width: 36px; height: 36px; opacity: 0.86; } }
 
+/* === V2 MOBILE FULLSCREEN COVER OVERRIDE === */
+@media (max-width: 699px) {
+  .fixed-scene {
+    background:
+      radial-gradient(circle 22vh at 50% 11%, rgba(168,232,255,0.28) 0%, rgba(92,195,247,0.08) 46%, transparent 74%),
+      linear-gradient(180deg, rgba(2,10,26,0) 0%, rgba(2,10,26,0) 76%, rgba(2,10,26,0.72) 90%, rgba(2,10,26,0.94) 100%),
+      url("img/poster_scene.jpg") center top / cover no-repeat !important;
+  }
+  .fixed-scene::before {
+    display: none !important;
+  }
+  .city-reveal {
+    background: url("img/poster_scene.jpg") center top / cover no-repeat !important;
+  }
+  .screen-layout {
+    padding: 0 14px 28px !important;
+    gap: 16px !important;
+  }
+  .poster-center {
+    order: -2 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    padding-top: 21svh !important;
+    padding-bottom: 4px !important;
+  }
+  .event-meta-open {
+    order: -1 !important;
+    min-height: 54svh !important;
+    justify-content: flex-start !important;
+    padding: 6px 8px 0 !important;
+    gap: 4px !important;
+  }
+  .event-meta-open::before,
+  .event-meta-open::after {
+    display: none !important;
+  }
+  .ticket-card {
+    order: 1 !important;
+  }
+  .panel-left {
+    order: 2 !important;
+  }
+  .share-open {
+    order: 3 !important;
+  }
+}
+
+@media (max-width: 699px) {
+  .music-toggle,
+  .variant-toggle {
+    position: fixed !important;
+    z-index: 50 !important;
+    display: inline-flex !important;
+  }
+}
+
 /* === CHRISTMAS STORY TRIGGER & MODAL === */
 .story-trigger {
   display: inline-flex;

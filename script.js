@@ -606,7 +606,7 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
       imgW = 1122 * scale;
       imgH = 1402 * scale;
       offsetX = (vw - imgW) / 2;
-      offsetY = 82;
+      offsetY = 0;
     } else if (vw <= 1060 && vh > vw) {
       const scale = Math.max(vw / 1122, vh / 1402);
       imgW = 1122 * scale;

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ночь, изменившая мир — Рождественский концерт (12+)</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23061636' stroke='%237FD4FF' stroke-width='2'/%3E%3Cpath d='M32 6 L35.5 26.5 L56 32 L35.5 37.5 L32 58 L28.5 37.5 L8 32 L28.5 26.5 Z' fill='%23FFF7D6'/%3E%3Cpath d='M32 18 L34.5 29.5 L46 32 L34.5 34.5 L32 46 L29.5 34.5 L18 32 L29.5 29.5 Z' fill='%23A8E6FF' opacity='0.85'/%3E%3C/svg%3E">
+  <meta name="description" content="Камерный музыкальный вечер, посвящённый празднику Рождества Христова. 10 января в 17:00, г. Томск, пер. Добролюбова, 41. Вход по пригласительным.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ночь, изменившая мир — Рождественский концерт (12+)">
+  <meta property="og:description" content="Камерный музыкальный вечер, посвящённый празднику Рождества Христова. 10 января в 17:00, г. Томск, пер. Добролюбова, 41.">
+  <meta property="og:image" content="https://mikhailfom.github.io/christmas-night-concert/img/og_preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="style.css?v=0.2.10">
+</head>
+<body>
+  <div class="fixed-scene" aria-hidden="true"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <main class="screen-layout">
+    <!-- ЛЕВАЯ ПАНЕЛЬ: О ВЕЧЕРЕ -->
+    <aside class="side-panel panel-left" aria-labelledby="eveningHeading">
+      <h2 class="evening-heading" id="eveningHeading">О ВЕЧЕРЕ</h2>
+      <p class="evening-lead" id="eveningLead">Камерный музыкальный вечер, посвящённый празднику Рождества Христова</p>
+      <div class="evening-stack" id="eveningStack"></div>
+      <div class="countdown-box" id="countdownBox"><p class="countdown-label">ДО НАЧАЛА КОНЦЕРТА</p><div class="countdown-grid" id="countdownGrid"><div class="cd-cell"><span class="cd-val" id="cdDays">00</span><span class="cd-unit" id="cdDaysUnit">ДНЕЙ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdHours">00</span><span class="cd-unit" id="cdHoursUnit">ЧАСОВ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdMins">00</span><span class="cd-unit" id="cdMinsUnit">МИНУТ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdSecs">00</span><span class="cd-unit" id="cdSecsUnit">СЕКУНД</span></div></div></div>
+    </aside>
+
+    <!-- ЦЕНТР: ЧИСТАЯ АФИША (ЗВЕЗДА + НОЧЬ + ГОРОД) -->
+    <section class="poster-center" aria-label="Афиша концерта">
+      <div class="hero-title-zone">
+        <p class="hero-kicker" id="heroKicker">РОЖДЕСТВЕНСКИЙ КОНЦЕРТ</p>
+        <h1 class="hero-title" id="heroTitle">НОЧЬ</h1>
+        <p class="hero-subtitle" id="heroSubtitle">ИЗМЕНИВШАЯ МИР</p>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ: ДАТА, АДРЕС, ПРИГЛАСИТЕЛЬНЫЕ И РЕПОСТ -->
+    <aside class="side-panel panel-right" aria-label="Пригласительные и место">
+      <div class="ticket-card">
+        <div class="ticket-stub">
+          <span class="entry-pill" id="entryNote">Вход по пригласительным</span>
+          <span class="age-badge" id="ageBadge">12+</span>
+        </div>
+        <div class="ticket-perforation" aria-hidden="true"></div>
+        <div class="ticket-body">
+          <p class="booking-hint">Выберите количество билетов и удобный способ связи с организатором:</p>
+          <button type="button" class="btn-primary full-btn" id="openBookingBtn">Забронировать пригласительный</button>
+        </div>
+      </div>
+
+      <div class="event-meta-open">
+        <span class="meta-kicker">КОГДА И ГДЕ</span>
+        <p class="meta-date" id="heroDate">10 ЯНВАРЯ • 17:00</p>
+        <a class="meta-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
+          <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
+        </a>
+        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      </div>
+
+      <section class="story-card" id="storyCard" aria-label="Рождественская история">
+        <span class="story-card-kicker">РОЖДЕСТВЕНСКАЯ ИСТОРИЯ</span>
+        <p class="story-card-lead" id="storyCardLead">История Рождества, которая меняет мир и согревает сердца</p>
+        <button type="button" class="story-open-btn" id="storyOpenBtn" aria-label="Читать историю Рождества">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span id="storyOpenBtnText">Читать историю Рождества</span>
+        </button>
+      </section>
+
+      <div class="share-open">
+        <p class="share-label">Пригласить друзей:</p>
+        <div class="share-buttons" id="shareButtons"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-overlay" id="bookingModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 class="modal-title">Бронирование билетов</h3>
+      <p class="modal-desc">Укажите количество билетов — сообщение сформируется автоматически.</p>
+
+      <div class="ticket-counter">
+        <span class="counter-label">Количество билетов:</span>
+        <div class="counter-controls">
+          <button type="button" class="counter-btn" id="decTicketsBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          <span class="counter-value" id="ticketCountValue">2</span>
+          <button type="button" class="counter-btn" id="incTicketsBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        </div>
+      </div>
+
+      <div class="message-preview-box">
+        <div class="preview-header">
+          <span>Текст сообщения:</span>
+          <button type="button" class="copy-mini-btn" id="copyMsgBtn">Скопировать</button>
+        </div>
+        <p class="preview-text" id="bookingMessagePreview"></p>
+      </div>
+
+      <div class="organizers-list" id="organizersList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+
+  <!-- Модальное окно истории Рождества -->
+  <div class="modal-overlay" id="story-modal" hidden>
+    <div class="modal-dialog story-dialog" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+      <button type="button" class="modal-close" id="story-close" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 class="modal-title" id="story-modal-title">История Рождества</h3>
+      <p class="modal-desc" id="story-modal-sub">Ночь, изменившая ход времён</p>
+      <div class="story-body" id="story-body"></div>
+      <blockquote class="story-quote" id="story-quote"></blockquote>
+      <button type="button" class="btn-primary full-btn story-done-btn" id="story-done">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="../НАСТРОЙКИ.js?v=0.2.10"></script>
+  <script src="script.js?v=0.2.10"></script>
+</body>
+</html>
