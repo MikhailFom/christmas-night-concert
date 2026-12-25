@@ -1,4 +1,4 @@
-# PROJECT_CARD — christmas_concert — v0.2.10
+# PROJECT_CARD — christmas_concert — v0.2.11
 
 > Проектная карточка (склеивается с `web_landing_base.md` при работе с ИИ). Только специфика concert.
 > Общие правила лендингов — в `web_landing_base.md`.
@@ -40,5 +40,5 @@
 - `дата_iso` в `КОНЦЕРТ` — формат ISO-8601 (для таймера), `дата_и_время` — для текста
 
 ## 7. Версия
-- Текущая: **v0.2.10** (ветка `0.2.x`)
+- Текущая: **v0.2.11** (ветка `0.2.x`)
 - При бампе обновляются 4 файла (см. `web_landing_base.md §7.2`): `index.html` (`?v=`), `README.md`, `PROJECT_CARD.md`, `CHANGELOG.md`
