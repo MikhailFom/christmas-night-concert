@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=0.2.7">
+  <link rel="stylesheet" href="style.css?v=0.2.8">
 </head>
 <body>
   <div class="fixed-scene" aria-hidden="true"></div>
@@ -23,9 +23,8 @@
   <main class="screen-layout">
     <!-- ЛЕВАЯ ПАНЕЛЬ: О ВЕЧЕРЕ -->
     <aside class="side-panel panel-left" aria-labelledby="eveningHeading">
-      <h2 class="evening-heading" id="eveningHeading">
-        <span class="evening-o">О</span><span class="evening-word">ВЕЧЕРЕ</span>
-      </h2>
+      <h2 class="evening-heading" id="eveningHeading">О ВЕЧЕРЕ</h2>
+      <p class="evening-lead" id="eveningLead">Камерный музыкальный вечер, посвящённый празднику Рождества Христова</p>
       <div class="evening-stack" id="eveningStack"></div>
       <div class="countdown-box" id="countdownBox"><p class="countdown-label">ДО НАЧАЛА КОНЦЕРТА</p><div class="countdown-grid" id="countdownGrid"><div class="cd-cell"><span class="cd-val" id="cdDays">00</span><span class="cd-unit" id="cdDaysUnit">ДНЕЙ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdHours">00</span><span class="cd-unit" id="cdHoursUnit">ЧАСОВ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdMins">00</span><span class="cd-unit" id="cdMinsUnit">МИНУТ</span></div><span class="cd-sep">:</span><div class="cd-cell"><span class="cd-val" id="cdSecs">00</span><span class="cd-unit" id="cdSecsUnit">СЕКУНД</span></div></div></div>
     </aside>
@@ -59,8 +58,17 @@
         <a class="meta-address" id="heroAddressLink" href="#" target="_blank" rel="noopener">
           <span id="heroAddress">г. Томск, пер. Добролюбова, 41</span>
         </a>
-        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть на Яндекс Картах ↗</a>
+        <a class="map-hint-link" id="mapBtnBottom" href="#" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
       </div>
+
+      <section class="story-card" id="storyCard" aria-label="Рождественская история">
+        <span class="story-card-kicker">РОЖДЕСТВЕНСКАЯ ИСТОРИЯ</span>
+        <p class="story-card-lead" id="storyCardLead">История Рождества, которая меняет мир и согревает сердца</p>
+        <button type="button" class="story-open-btn" id="storyOpenBtn" aria-label="Читать историю Рождества">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span id="storyOpenBtnText">Читать историю Рождества</span>
+        </button>
+      </section>
 
       <div class="share-open">
         <p class="share-label">Пригласить друзей:</p>
@@ -111,7 +119,7 @@
     </div>
   </div>
 
-  <script src="../НАСТРОЙКИ.js?v=0.2.7"></script>
-  <script src="script.js?v=0.2.7"></script>
+  <script src="../НАСТРОЙКИ.js?v=0.2.8"></script>
+  <script src="script.js?v=0.2.8"></script>
 </body>
 </html>

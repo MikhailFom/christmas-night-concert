@@ -144,6 +144,7 @@ if (window.innerWidth >= 700 && window.parent === window) { location.replace("..
     setText("heroSubtitle", concert.подзаголовок);
     setText("heroDate", concert.дата_и_время);
     setText("entryNote", concert.условие_входа);
+    setText("eveningLead", concert.описание_вечера);
 
     const addr = [concert.город, concert.адрес].filter(Boolean).join(", ");
     setText("heroAddress", addr);
@@ -753,7 +754,18 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
 (function initChristmasStory() {
   const sCfg = (window.НАСТРОЙКИ_САЙТА && window.НАСТРОЙКИ_САЙТА.РОЖДЕСТВЕНСКАЯ_ИСТОРИЯ) || null;
   const modal = document.getElementById("story-modal");
-  if (!sCfg || !sCfg.включена || !modal) return;
+  const storyCard = document.getElementById("storyCard");
+  if (!sCfg || !sCfg.включена || !modal) {
+    if (storyCard) storyCard.hidden = true;
+    return;
+  }
+  const cardLeadEl = document.getElementById("storyCardLead");
+  const openBtn = document.getElementById("storyOpenBtn");
+  const openBtnText = document.getElementById("storyOpenBtnText");
+  if (cardLeadEl && sCfg.анонс) cardLeadEl.textContent = sCfg.анонс;
+  if (openBtnText && sCfg.кнопка_читать) openBtnText.textContent = sCfg.кнопка_читать;
+  if (openBtn) openBtn.addEventListener("click", (ev) => { ev.stopPropagation(); openStory(); });
+  if (storyCard) storyCard.addEventListener("click", openStory);
 
   const titleEl = document.getElementById("story-modal-title");
   const subEl = document.getElementById("story-modal-sub");
@@ -777,28 +789,27 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
   }
   if (doneBtn && sCfg.кнопка_закрыть) doneBtn.textContent = sCfg.кнопка_закрыть;
 
-  const quoteParagraphs = document.querySelectorAll("#eveningStack p");
-  quoteParagraphs.forEach((p) => {
-    const raw = p.textContent || "";
-    if (!/История Рождества/i.test(raw)) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "story-trigger";
-    btn.setAttribute("aria-label", "Читать историю Рождества");
-    btn.innerHTML = `<span>${raw.trim()}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
-    p.replaceWith(btn);
-    btn.addEventListener("click", openStory);
-  });
-
+  let closeTimer = null;
   function openStory() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
     modal.hidden = false;
-    modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modal.classList.add("open");
+      });
+    });
   }
   function closeStory() {
     modal.classList.remove("open");
-    modal.hidden = true;
     document.body.style.overflow = "";
+    closeTimer = setTimeout(() => {
+      modal.hidden = true;
+      closeTimer = null;
+    }, 260);
   }
 
   if (closeBtn) closeBtn.addEventListener("click", closeStory);

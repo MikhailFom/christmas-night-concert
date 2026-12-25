@@ -1,4 +1,4 @@
-# PROJECT_CARD — christmas_concert — v0.2.7
+# PROJECT_CARD — christmas_concert — v0.2.8
 
 > Проектная карточка (склеивается с `web_landing_base.md` при работе с ИИ). Только специфика concert.
 > Общие правила лендингов — в `web_landing_base.md`.
