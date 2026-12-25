@@ -779,9 +779,26 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     bodyEl.innerHTML = sCfg.абзацы.map((p) => `<p>${p}</p>`).join("");
   }
   if (quoteEl) {
-    if (sCfg.цитата) {
-      quoteEl.textContent = sCfg.цитата;
+    const q = sCfg.цитата;
+    if (q && typeof q === "object" && (q.источник || (Array.isArray(q.книги) && q.книги.length))) {
+      const bookSvg = '<svg class="story-quote-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+      const booksHtml = (Array.isArray(q.книги) ? q.книги : [])
+        .map((b) => `<span class="story-quote-book">${b}</span>`)
+        .join("");
+      quoteEl.innerHTML =
+        `<span class="story-quote-source">` +
+          `<span class="story-quote-source-title">${q.источник || ""}</span>` +
+          bookSvg +
+        `</span>` +
+        `<span class="story-quote-books">${booksHtml}</span>`;
+      quoteEl.classList.add("story-quote--structured");
       quoteEl.hidden = false;
+      if (bodyEl) bodyEl.appendChild(quoteEl);
+    } else if (typeof q === "string" && q.trim()) {
+      quoteEl.textContent = q;
+      quoteEl.classList.remove("story-quote--structured");
+      quoteEl.hidden = false;
+      if (bodyEl) bodyEl.appendChild(quoteEl);
     } else {
       quoteEl.hidden = true;
     }
