@@ -1455,3 +1455,11 @@ body.modal-open {
 @media (min-width: 700px) and (max-width: 1023px) { .variant-toggle { display: none !important; } }
 @media (min-width: 1024px) { .variant-toggle { display: none !important; } }
 /* === /AUTO-VARIANT-VISIBILITY === */
+
+.music-credit {
+  margin: 10px 0 0;
+  font-size: var(--fs-ui);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.46);
+  text-align: center;
+}

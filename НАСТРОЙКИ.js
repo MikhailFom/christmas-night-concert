@@ -1,9 +1,10 @@
 window.НАСТРОЙКИ_САЙТА = {
   МУЗЫКА: {
     включена:              true,
-    файл:                  "audio/christmas_theme.mp3",
+    файл:                  "audio/silent-night.mp3",
     громкость:             0.45,
-    автозапуск_при_касании: true
+    автозапуск_при_касании: true,
+    атрибуция:             'Музыка: "Silent Night" Kevin MacLeod (incompetech.com) — CC BY 4.0'
   },
 
   ОРГАНИЗАТОРЫ: [

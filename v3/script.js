@@ -684,6 +684,17 @@ if (location.hash.startsWith("#scroll=")) { const y = parseInt(location.hash.sli
     btn.hidden = true;
   });
 
+  if (mCfg.атрибуция) {
+    btn.title = mCfg.атрибуция;
+    const shareBox = document.getElementById("shareButtons");
+    if (shareBox && shareBox.parentElement && !shareBox.parentElement.querySelector(".music-credit")) {
+      const credit = document.createElement("p");
+      credit.className = "music-credit";
+      credit.textContent = mCfg.атрибуция;
+      shareBox.parentElement.appendChild(credit);
+    }
+  }
+
   document.body.appendChild(btn);
   syncUi();
 
